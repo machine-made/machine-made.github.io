@@ -75,7 +75,7 @@ SOURCES = {
     "mm-weft.woff2": ("machine-made Weft", "0.2.0", "9115be68c727ae8c707eed1097f878fd7e7bd54fa75bd70b099e94e4e5e71e85"),
     "mm-sans.woff2": ("machine-made Sans", "0.2.0", "8ec52cf1b8a799dcda3aab4cf967d681cbd8bffd3f4cb581ed4e5ffa72e0864e"),
     "mm-heddle.woff2": ("machine-made Heddle", "0.2.0", "3f7d0bde0d436dc800abc9b9c760938f38f19c627cc3378bb199032c3a6ec0e1"),
-    "mm-warp-regular.woff2": ("machine-made Warp", "0.2.0", "035042b467e6c138666b2e6b3b3a38eeb8d6dc3602ac4354f1e335e425101481"),
+    "mm-warp-regular.woff2": ("machine-made Warp", "0.3.0", "160cfdeaa43e7742da97e1aaba2b3f10ae8fa4cd8b3bb762441d2a41a38c2420"),
 }
 FONT_SOURCE = {"weft": "mm-weft.woff2", "sans": "mm-sans.woff2", "heddle": "mm-heddle.woff2", "warp": "mm-warp-regular.woff2"}
 LICENCE = {"weft": "mm-weft-OFL.txt", "sans": "mm-sans-OFL.txt", "heddle": "mm-heddle-OFL.txt", "warp": "mm-warp-OFL.txt"}

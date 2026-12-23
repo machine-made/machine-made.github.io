@@ -59,6 +59,10 @@
           "line": "LIBLINEAR in Rust"
         },
         {
+          "repo": "osqp-rs",
+          "line": "OSQP in Rust"
+        },
+        {
           "repo": "nebula-quanta",
           "line": "Barnes-Hut N-body simulation"
         },

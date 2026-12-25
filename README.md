@@ -9,7 +9,7 @@ runs in the browser.
 | File | What it holds |
 | --- | --- |
 | `docs/index.html` | text and styles, the demos page included |
-| `docs/site.js` | the project cards: names, lines, versions and links |
+| `docs/site.js` | the project cards: names, lines and links |
 | `docs/bh.js` | the light paths, the heat of the disc and the colours of the black hole |
 | `docs/hero.js` | how the opening draws the black hole |
 | `docs/models.js` | the 3D object on each card |

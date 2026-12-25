@@ -6,7 +6,7 @@ const box=vm.createContext({});vm.runInContext(rd('site.js')+';this.SITE=SITE',b
 const html=rd('index.html'),nf=rd('404.html'),llms=rd('llms.txt'),projects=SITE.groups.flatMap(g=>g[1]);
 /* every project: a public repository from links.json, a 3D object, a picture, a line in llms.txt */
 const models=rd('models.js');
-for(const p of projects){const[n]=p,u=p[6]||SITE.url+n;A(L.links.includes(u),`${u} is not in tests/links.json`);A(new RegExp(`^'?${n}'?\\(g\\)`,'m').test(models),`${n} has no object in models.js`);A(fs.existsSync(path.join(D,'img',n+'.jpg')),`img/${n}.jpg is missing`);A(llms.includes(`[${n}](${u})`),`llms.txt does not list ${n}`)}
+for(const p of projects){const[n]=p,u=p[5]||SITE.url+n;A(L.links.includes(u),`${u} is not in tests/links.json`);A(new RegExp(`^'?${n}'?\\(g\\)`,'m').test(models),`${n} has no object in models.js`);A(fs.existsSync(path.join(D,'img',n+'.jpg')),`img/${n}.jpg is missing`);A(llms.includes(`[${n}](${u})`),`llms.txt does not list ${n}`)}
 A(new Set(projects.map(p=>p[0])).size==projects.length,'a project is listed twice');
 /* no address outside links.json, in any text file */
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);

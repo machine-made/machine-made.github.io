@@ -25,5 +25,6 @@
 
 ## Open risks
 
-- The versions on the cards are written by hand in `docs/site.js`. They change only when someone edits them.
+- The project cards are written by hand in `docs/site.js`. A new public project needs a card there and a line in
+  `docs/llms.txt` and `tests/links.json`.
 - There is no CI for the checks in this repository. They run by hand before each merge.

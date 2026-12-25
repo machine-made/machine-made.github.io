@@ -32,7 +32,7 @@ A(plain('<p>&#60;&#98;locked&#62;</p>').includes('<blocked>')&&plain('blo<b>cked
 if(process.env.MM_DENY_FILE){const all=[...walk(D).map(f=>[path.relative(D,f),/\.(html|js|txt|svg)$/.test(f)?plain(fs.readFileSync(f,'utf8')):'']),['the text of the cards',JSON.stringify(SITE)]];
  for(const w of fs.readFileSync(process.env.MM_DENY_FILE,'utf8').split('\n').map(w=>w.trim().toLowerCase()).filter(w=>w&&w[0]!='#'))for(const[n,x]of all)A(!(n+'\n'+x).toLowerCase().includes(w),`${n}: holds a name from the deny file`)}
 /* a name like abc-rs is a repository: only the ones on the public list may be on the page */
-const known=new Set(L.links.map(u=>u.split('/').pop().toLowerCase())),secret=x=>[...plain(x).matchAll(/(?<![\w.-])[\w.-]*\w-rs(?![\w-])/gi)].map(m=>m[0]).filter(n=>!known.has(n.toLowerCase()));
+const known=new Set(L.links.map(u=>u.split('/').pop().toLowerCase())),secret=x=>[...(x+'\n'+chars(x.replace(/<[^>]*>/g,' '))).matchAll(/(?<![\w.-])[\w.-]*\w-rs(?![\w-])/gi)].map(m=>m[0]).filter(n=>!known.has(n.toLowerCase()));
 for(const x of['9private-rs','PRIVATE-rs','private.minuit2-rs','<p>unlisted&#45;rs</p>'])A(secret(x).length,`the name check misses ${x}`);A(!secret('minuit2-rs, https://github.com/machine-made/osqp-rs.').length,'the name check refuses a public name');
 for(const[n,x]of[...text.map(f=>[path.relative(D,f),fs.readFileSync(f,'utf8')]),['the text of the cards',JSON.stringify(SITE)]])for(const m of secret(x))A(false,`${n}: ${m} is not a public project`);
 if(bad)process.exit(1);console.log('PASS',projects.length,'projects,',text.length,'text files, every link known, every file present');

@@ -16,7 +16,6 @@ runs in the browser.
 | `docs/img/` | one picture per card and one of the opening, for a browser without WebGL |
 | `docs/chaos-atlas/`, `docs/dynachaos/` | forward two old addresses |
 | `tests/links.json` | every address the page may hold. A project goes in only when its repository is public |
-| `generator/` | the generator of the first design. See its README |
 
 ## The black hole
 

@@ -14,13 +14,13 @@ const text=walk(D).filter(f=>/\.(html|js|txt|svg)$/.test(f)&&!/OFL/.test(f));
 for(const f of text){const t=fs.readFileSync(f,'utf8');for(const m of t.matchAll(/https?:\/\/[^\s"'`)<>]+/g))A(L.links.includes(m[0])||L.plain.includes(m[0]),`${path.relative(D,f)}: ${m[0]} is not in tests/links.json`);
  for(const w of L.words)A(!new RegExp(w,'i').test(t),`${path.relative(D,f)}: holds a word that must not be there: ${w}`)}
 /* files that the page loads exist, and come from this site */
-for(const[f,t]of[['index.html',html],['404.html',nf]])for(const m of t.matchAll(/(?:src|href)="([^"#]+)"|url\(([^)]+)\)/g)){const u=m[1]||m[2];if(/^https?:/.test(u)){A(!/<(script|img)[^>]*$/.test(t.slice(0,m.index)),`${f} loads ${u} from another site`);continue}A(fs.existsSync(path.join(D,u=='/'?'index.html':u)),`${f}: ${u} is missing`)}
+for(const[f,t]of[['index.html',html],['404.html',nf]])for(const m of t.matchAll(/(?:src|href)="([^"#]+)"|url\(["']?([^"')]+)["']?\)/g)){const u=m[1]||m[2];if(/^https?:/.test(u)){const tag=(t.slice(0,m.index).match(/<[^<>]*$/)||[''])[0];A(!m[2]&&(/^<a\s/.test(tag)||/^<link\s[^>]*rel="canonical"/.test(tag)),`${f} loads ${u} from another site`);continue}/* the address as a browser resolves it, so that ../ cannot reach a file that is not published */const at=decodeURIComponent(new URL(u,'https://machine-made.github.io/').pathname);A(fs.existsSync(path.join(D,at=='/'?'index.html':at)),`${f}: ${u} is missing`)}
 for(const m of html.matchAll(/<img [^>]*>/g))A(/alt="[^"]+"/.test(m[0]),'a picture has no text for screen readers');
 for(const f of['title>','name="description"','rel="canonical"','property="og:image"'])A(html.includes(f),`index.html has no ${f}`);
 /* the demos live on their own page */
 const at=html.indexOf('<div id="demos"');A(!/vercel\.app/.test(at<0?html:html.slice(0,at)+html.slice(html.indexOf('</main>',at))),'the home page links a demo outside the demos page');
 /* every font ships its licence */
-A(fs.readdirSync(path.join(D,'fonts')).filter(f=>/OFL\.txt$/.test(f)).length==fs.readdirSync(path.join(D,'fonts')).filter(f=>/woff2$/.test(f)).length,'a font has no licence file');
+for(const f of fs.readdirSync(path.join(D,'fonts')).filter(f=>/\.woff2$/.test(f)))A(fs.existsSync(path.join(D,'fonts',`mm-${f.slice(0,-6)}-OFL.txt`)),`the font ${f} has no licence file`);
 for(const[p,u]of Object.entries(L.redirects||{}))A(rd(p+'/index.html').includes(`content="0; url=${u}"`),`/${p}/ must forward to ${u}`);
 /* MM_DENY_FILE: names kept outside this repository, one per line, that no file may hold */
 if(process.env.MM_DENY_FILE)for(const w of fs.readFileSync(process.env.MM_DENY_FILE,'utf8').split('\n').map(w=>w.trim()).filter(w=>w&&w[0]!='#')){const k=w.toLowerCase();for(const f of walk(D)){const n=path.relative(D,f);A(!n.toLowerCase().includes(k)&&!(text.includes(f)&&fs.readFileSync(f,'utf8').toLowerCase().includes(k)),`${n}: holds a name from the deny file`)}}

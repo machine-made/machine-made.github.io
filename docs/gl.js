@@ -72,7 +72,9 @@ function makeRenderer(){
  const target=(w,h,deep,ns=4)=>{const k=w+'x'+h+(deep?'d':'')+ns;if(sets.has(k)){const s=sets.get(k);sets.delete(k);sets.set(k,s);return s}if(sets.size>3){const[k0,s0]=sets.entries().next().value;drop(s0);sets.delete(k0)}
   const ms=gl.createFramebuffer(),rb=gl.createRenderbuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,ms);gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,samples(ns),IF,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,rb);
   let z=null;if(deep){z=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,z);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,samples(ns),gl.DEPTH_COMPONENT24,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,z)}
-  const q=(n)=>[Math.max(2,w>>n),Math.max(2,h>>n)],s={ms,rb,z,r:tex(w,h),a:tex(...q(2)),b:tex(...q(2)),c:tex(...q(4)),d:tex(...q(4))};sets.set(k,s);return s};
+  const q=(n)=>[Math.max(2,w>>n),Math.max(2,h>>n)],s={ms,rb,z,r:tex(w,h),a:tex(...q(2)),b:tex(...q(2)),c:tex(...q(4)),d:tex(...q(4))};
+  for(const f of[ms,s.r.fb,s.a.fb,s.c.fb]){gl.bindFramebuffer(gl.FRAMEBUFFER,f);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!=gl.FRAMEBUFFER_COMPLETE){drop(s);throw Error(`no ${w} by ${h} drawing surface on this device`)}}
+  sets.set(k,s);return s};
  const pass=(P,dst,srcs,set)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,dst?dst.fb:null);gl.viewport(0,0,dst?dst.w:set.w,dst?dst.h:set.h);gl.useProgram(P.p);srcs.forEach(([n,x],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x);gl.uniform1i(P.u[n],i)});if(set.d)gl.uniform2f(P.u.d,...set.d);if(P.u.s)gl.uniform2f(P.u.s,1,1);if(P.u.sd)gl.uniform1f(P.u.sd,set.sd||0);gl.drawArrays(gl.TRIANGLES,0,3)};
  /* items: [{m:mesh, M:matrix, gain}] ; result is copied to a 2D canvas */
  const draw=(items,cam,ctx,w,h,o={})=>{if(cv.width<w)cv.width=w;if(cv.height<h)cv.height=h;const deep=items.some(i=>i.deep),s=target(w,h,deep,o.ns),V=M4.mul(M4.persp(cam.fov,w/h,.1,80,cam.sx||0,cam.sy||0),M4.look(cam.eye,cam.at));

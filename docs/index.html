@@ -12,20 +12,20 @@ h1,h2,h3,p,ul,figure{margin:0;padding:0}li{list-style:none}a{color:inherit;text-
 header{position:absolute;inset:0 0 auto;z-index:5}header .w{display:flex;align-items:center;height:76px}.logo{white-space:nowrap;display:flex;align-items:center;gap:12px;margin-right:auto;min-height:44px;font-family:Weft;font-weight:400;font-size:17px}.logo svg{width:20px;flex:none;fill:var(--fg)}
 nav{display:flex;gap:28px;font-size:15px;color:var(--mid)}nav a{min-height:44px;display:flex;align-items:center}nav a:hover,nav a[aria-current]{color:var(--fg)}
 /* hero */
-#run{height:165svh;position:relative}#hero{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}#hero canvas{position:absolute;inset:0;width:100%;height:100%}
+#run{height:165svh;position:relative}#hero{position:sticky;top:0;height:100svh;min-height:320px;overflow:hidden}#hero canvas{position:absolute;inset:0;width:100%;height:100%}
 #hero::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#05070a);pointer-events:none}
 #lead{position:absolute;inset:auto 0 0;pointer-events:none;z-index:2}#lead .w{padding-bottom:clamp(24px,5vh,56px)}#lead form,#lead a{pointer-events:auto}
 h1{font-weight:300;font-size:clamp(34px,4.3vw,66px);line-height:1.04;letter-spacing:-.03em;max-width:8.6em;text-wrap:balance}
 #lead p{color:var(--mid);max-width:25em;margin-top:18px;font-size:17px}
 #call{position:absolute;inset:0;pointer-events:none;font-size:14px;line-height:1.35}#call svg{position:absolute;inset:0;width:100%;height:100%}#call path{fill:none;stroke:#7f98a3;stroke-width:1}#call circle{fill:none;stroke:var(--fg)}#call .h path,#call .h circle{stroke:var(--red)}
 #call div{position:absolute;left:0;top:0;white-space:nowrap;color:var(--mid)}#call div{text-shadow:0 0 10px #05070a,0 0 4px #05070a}#call b{display:block;color:var(--fg);font-weight:600}#call .h b{color:var(--red)}
-#stop{position:absolute;z-index:3;right:clamp(18px,3.4vw,52px);bottom:clamp(24px,5vh,56px);width:44px;height:44px;border:0;padding:14px;background:#17232a;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}#stop:hover{background:#243640}#stop svg{display:block;fill:var(--fg)}#stop .b,#stop[aria-pressed=true] .a{display:none}#stop[aria-pressed=true] .b{display:block}.no #stop{display:none}
+#stop{position:absolute;z-index:3;right:clamp(18px,3.4vw,52px);bottom:clamp(24px,5vh,56px);width:44px;height:44px;border:0;padding:14px;background:#17232a;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}#stop:hover{background:#243640}#stop:focus-visible{background:var(--fg);outline-color:var(--bg);outline-offset:-5px}#stop:focus-visible svg{fill:var(--bg)}#stop svg{display:block;fill:var(--fg)}#stop .b,#stop[aria-pressed=true] .a{display:none}#stop[aria-pressed=true] .b{display:block}.no #stop{display:none}
 /* cards */
 #soft{position:relative;padding-bottom:88px}.g{padding-top:84px}#soft .g:first-child{padding-top:40px}.g>h2{font-weight:300;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.02em;margin-bottom:26px}
 .c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.c.f{grid-template-columns:repeat(4,minmax(0,1fr))}
 .k{--cut:26px;position:relative;background:var(--ln);clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut));transition:background .2s}
 .k>div{position:relative;height:calc(100% - 2px);margin:1px;background:#05070a;clip-path:polygon(calc(var(--cut) - .4px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .4px));display:flex;flex-direction:column}
-.k:hover,.k:focus-within{background:#87a6b3}.k canvas.o{display:block;width:100%;aspect-ratio:16/11}.f .k canvas.o{aspect-ratio:1/1}
+.k:hover,.k:focus-within{background:#87a6b3}.k .o{display:block;width:100%;aspect-ratio:16/11}.f .k .o{aspect-ratio:1/1}
 .k .t{padding:12px 20px 18px;display:flex;flex-direction:column;flex:1}.k h3{font:500 19px/1.3 Weft,monospace}.f .k h3{font-size:17px}.k h3 a::after{content:"";position:absolute;inset:0}.k h3 a:focus-visible{outline:0}.k:focus-within{background:var(--fg)}
 .k p{color:#c4d2d8;margin-top:4px}.k .p{color:var(--mid);font-size:15px;margin-bottom:16px}
 .k .m{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mid);min-height:32px}.k .m a{position:relative;z-index:1;color:var(--fg);min-height:44px;margin-block:-6px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#566a74}
@@ -35,18 +35,19 @@ h1{font-weight:300;font-size:clamp(34px,4.3vw,66px);line-height:1.04;letter-spac
 .dm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,64px) clamp(20px,2vw,28px);margin-top:48px}.dm img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.dm h2{font-weight:500;font-size:21px;margin:18px 0 4px}.dm p{color:var(--mid);max-width:34em}.dm a.r{display:inline-flex;align-items:center;min-height:44px;font-family:Weft}.dm a:hover{text-decoration:underline;text-underline-offset:4px}
 .cr{margin-top:56px;font-size:14px;color:var(--mid);max-width:62em}
 footer{border-top:1px solid #172127}footer .w{display:flex;flex-wrap:wrap;gap:0 28px;padding-block:18px 34px;font-size:15px;color:var(--mid)}footer a{min-height:44px;display:flex;align-items:center}footer a:hover{color:var(--fg)}
-@media(max-width:1100px){.c,.c.f{grid-template-columns:repeat(2,minmax(0,1fr))}.f .k canvas.o{aspect-ratio:16/11}}
-@media(max-width:700px){#stop{bottom:auto;top:64px;right:12px}header .w{height:64px}nav{gap:16px;font-size:14px}nav .x,nav a:first-child{display:none}.k canvas.o,.f .k canvas.o{aspect-ratio:16/9}.logo{font-size:15px;gap:9px}#run{height:130svh}#lead p{font-size:16px;margin-top:12px}.dm{grid-template-columns:minmax(0,1fr)}.g{padding-top:60px}#call{font-size:13px}}
+@media(max-width:1100px){.c,.c.f{grid-template-columns:repeat(2,minmax(0,1fr))}.f .k .o{aspect-ratio:16/11}}
+@media(max-width:700px){#stop{bottom:auto;top:64px;right:12px}header .w{height:64px}nav{gap:16px;font-size:14px}nav .x,nav a:first-child{display:none}.k .o,.f .k .o{aspect-ratio:16/9}.logo{font-size:15px;gap:9px}#run{height:130svh}#lead p{font-size:16px;margin-top:12px}.dm{grid-template-columns:minmax(0,1fr)}.g{padding-top:60px}#call{font-size:13px}}
+/* a phone held sideways has no room for the labels */
+@media(max-height:559px){#call{display:none}}
 @media(max-width:560px){.c,.c.f{grid-template-columns:minmax(0,1fr)}}
 .no #run{height:auto}.no #hero{position:relative;background:url(img/hero.jpg) 60% 50%/cover #05070a}.no #loom,.no #call{display:none}
-</style></head><body>
+</style><noscript><style>#run{height:auto}#hero{position:relative;background:url(img/hero.jpg) 60% 50%/cover #05070a}#loom,#call,#stop{display:none}</style></noscript></head><body>
 <header><div class="w"><a class="logo" href="#home"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M0 0h8v8H0zM11 0h8v8h-8zM22 0h8v8h-8zM0 11h8v8H0zM22 11h8v8h-8zM0 22h8v8H0zM11 22h8v8h-8zM22 22h8v8h-8z"/><path fill="#ff5238" d="M11 11h8v8h-8z"/></svg>machine-made</a><nav aria-label="Pages"><a href="#home">Software</a><a href="#demos">Demos</a><a class="x" href="https://machine-made.github.io/type/">Type</a><a href="https://github.com/machine-made">GitHub</a></nav></div></header>
 <main><div id="home"><div id="run"><section id="hero"><canvas id="loom" role="img" aria-label="A black hole with a glowing disc of gas around it"></canvas>
 <div id="call" aria-hidden="true"><svg></svg></div>
 <button id="stop" aria-label="Pause motion" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="a" d="M3 2h3.4v12H3zM9.6 2H13v12H9.6z"/><path class="b" d="M4 2l9 6-9 6z"/></svg></button>
 <div id="lead"><div class="w"><h1>Scientific software, made right.</h1><p>Rust solvers checked against their C and C++ originals, tools for agents, viewers and typefaces.</p></div></div></section></div>
-<noscript><p class="w">The project cards need JavaScript. Here is <a href="llms.txt"><u>the list as text</u></a>.</p></noscript>
-<div id="soft" class="w"></div></div>
+<div id="soft" class="w"><p id="list">The project cards need JavaScript. Here is <a href="llms.txt"><u>the list as text</u></a>.</p></div></div>
 <div id="demos" class="w" hidden><h1>Demos</h1><p class="in">Four of our solvers at work on real data, inside the browser.</p><div class="dm">
 <figure><a href="https://fit-the-sky.vercel.app"><img src="img/sky.jpg" alt="Hubble photo of a deep field full of small galaxies"></a><figcaption><h2><a href="https://fit-the-sky.vercel.app">Fit the sky</a></h2><p>Measures the size, shape and light of each galaxy in a Hubble photo.</p><a class="r" href="https://github.com/machine-made/minuit2-rs">minuit2-rs</a></figcaption></figure>
 <figure><a href="https://teach-a-map.vercel.app"><img src="img/ships.jpg" alt="Satellite photo of green sea with ships picked out in red"></a><figcaption><h2><a href="https://teach-a-map.vercel.app">Teach a map</a></h2><p>Learns what open sea looks like from a few marks, then finds the ships.</p><a class="r" href="https://github.com/machine-made/libsvm-rs">libsvm-rs</a></figcaption></figure>

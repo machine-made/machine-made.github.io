@@ -8,8 +8,8 @@
 | Visibility | public |
 | Stage | live |
 | Gate now | `mise run check` and `mise run browser` pass |
-| Next task | Remove `generator/` when the new openfluids page is live |
-| Blocked by | the new openfluids page |
+| Next task | none |
+| Blocked by | nothing |
 | Last green CI | none yet |
 | Owner model | to assign |
 
@@ -20,8 +20,8 @@
 - `tests/physics.js`: critical impact parameter within 1e-9 of sqrt(27); bending of light within 1e-8 of direct
   quadrature; disc heat within 1e-7; rays marched without the table hit the same disc points within 0.5 %.
 - `tests/browser.js`: the opening moves, also with reduced motion; pause stops it; no sideways scroll from 320 to
-  1920 px; links are 44 px high on a phone; axe-core finds 0 violations on both pages; without WebGL every card shows
-  its picture; the page asks no other site for anything.
+  1920 px; links are 44 px high on a phone; axe-core finds 0 violations on both pages; without WebGL, or when
+  the scene fails, every card shows its picture; the page asks no other site for anything.
 
 ## Open risks
 

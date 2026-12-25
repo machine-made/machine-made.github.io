@@ -14,15 +14,23 @@ const text=walk(D).filter(f=>/\.(html|js|txt|svg)$/.test(f)&&!/OFL/.test(f));
 for(const f of text){const t=fs.readFileSync(f,'utf8');for(const m of t.matchAll(/https?:\/\/[^\s"'`)<>]+/g))A(L.links.includes(m[0])||L.plain.includes(m[0]),`${path.relative(D,f)}: ${m[0]} is not in tests/links.json`);
  for(const w of L.words)A(!new RegExp(w,'i').test(t),`${path.relative(D,f)}: holds a word that must not be there: ${w}`)}
 /* files that the page loads exist, and come from this site */
-for(const[f,t]of[['index.html',html],['404.html',nf]])for(const m of t.matchAll(/(?:src|href)="([^"#]+)"|url\(["']?([^"')]+)["']?\)/g)){const u=m[1]||m[2];if(/^https?:/.test(u)){const tag=(t.slice(0,m.index).match(/<[^<>]*$/)||[''])[0];A(!m[2]&&(/^<a\s/.test(tag)||/^<link\s[^>]*rel="canonical"/.test(tag)),`${f} loads ${u} from another site`);continue}/* the address as a browser resolves it, so that ../ cannot reach a file that is not published */const at=decodeURIComponent(new URL(u,'https://machine-made.github.io/').pathname);A(fs.existsSync(path.join(D,at=='/'?'index.html':at)),`${f}: ${u} is missing`)}
+const SELF='https://machine-made.github.io';
+for(const[f,t]of[['index.html',html],['404.html',nf]])for(const m of t.matchAll(/(?:src|href)="([^"#]+)"|url\(["']?([^"')]+)["']?\)/g)){const u=m[1]||m[2];const at=new URL(u,SELF);if(at.origin!=SELF||/^https?:/.test(u)){const tag=(t.slice(0,m.index).match(/<[^<>]*$/)||[''])[0];A(!m[2]&&(/^<a\s/.test(tag)||/^<link\s[^>]*rel="canonical"/.test(tag)),`${f} loads ${u} from another site`);continue}/* the address as a browser resolves it, so that ../ cannot reach a file that is not published */const f2=decodeURIComponent(at.pathname);A(fs.existsSync(path.join(D,f2=='/'?'index.html':f2)),`${f}: ${u} is missing`)}
 for(const m of html.matchAll(/<img [^>]*>/g))A(/alt="[^"]+"/.test(m[0]),'a picture has no text for screen readers');
 for(const f of['title>','name="description"','rel="canonical"','property="og:image"'])A(html.includes(f),`index.html has no ${f}`);
 /* the demos live on their own page */
-const at=html.indexOf('<div id="demos"');A(!/vercel\.app/.test(at<0?html:html.slice(0,at)+html.slice(html.indexOf('</main>',at))),'the home page links a demo outside the demos page');
+const at=html.indexOf('<div id="demos"'),demos=at<0?'':html.slice(at,html.indexOf('</main>',at)),pages=L.links.filter(u=>/vercel\.app/.test(u));
+A(at>0&&pages.length==4&&pages.every(u=>demos.includes(`href="${u}"`)),'the demos page does not link the four demos');A(!/vercel\.app/.test(html.replace(demos,'')),'the home page links a demo outside the demos page');
 /* every font ships its licence */
 for(const f of fs.readdirSync(path.join(D,'fonts')).filter(f=>/\.woff2$/.test(f)))A(fs.existsSync(path.join(D,'fonts',`mm-${f.slice(0,-6)}-OFL.txt`)),`the font ${f} has no licence file`);
 for(const[p,u]of Object.entries(L.redirects||{}))A(rd(p+'/index.html').includes(`content="0; url=${u}"`),`/${p}/ must forward to ${u}`);
 /* MM_DENY_FILE: names kept outside this repository, one per line, that no file may hold */
-const plain=t=>t+'\n'+t.replace(/&#x([0-9a-f]+);?|&#(\d+);?/gi,(m,h,d)=>{const c=h?parseInt(h,16):+d;return c<=0x10ffff?String.fromCodePoint(c):m}).replace(/<[^>]*>/g,''); /* as written, and as a reader sees it */
-if(process.env.MM_DENY_FILE)for(const w of fs.readFileSync(process.env.MM_DENY_FILE,'utf8').split('\n').map(w=>w.trim()).filter(w=>w&&w[0]!='#')){const k=w.toLowerCase();for(const f of walk(D)){const n=path.relative(D,f);A(!n.toLowerCase().includes(k)&&!(text.includes(f)&&plain(fs.readFileSync(f,'utf8')).toLowerCase().includes(k)),`${n}: holds a name from the deny file`)}}
+const chars=t=>t.replace(/&#x([0-9a-f]+);?|&#(\d+);?/gi,(m,h,d)=>{const c=h?parseInt(h,16):+d;return c<=0x10ffff?String.fromCodePoint(c):m});
+/* as written, and as a reader sees it: markup goes before the characters are decoded, so that text like &#60;b&#62; stays */
+const plain=t=>[t,chars(t),chars(t.replace(/<[^>]*>/g,''))].join('\n');
+A(plain('<p>&#60;&#98;locked&#62;</p>').includes('<blocked>')&&plain('blo<b>cked</b>').includes('blocked'),'the deny check does not see text as a reader does');
+if(process.env.MM_DENY_FILE){const all=[...walk(D).map(f=>[path.relative(D,f),/\.(html|js|txt|svg)$/.test(f)?plain(fs.readFileSync(f,'utf8')):'']),['the text of the cards',JSON.stringify(SITE)]];
+ for(const w of fs.readFileSync(process.env.MM_DENY_FILE,'utf8').split('\n').map(w=>w.trim().toLowerCase()).filter(w=>w&&w[0]!='#'))for(const[n,x]of all)A(!(n+'\n'+x).toLowerCase().includes(w),`${n}: holds a name from the deny file`)}
+/* a name like abc-rs is a repository: only the ones on the public list may be on the page */
+const known=new Set(L.links.map(u=>u.split('/').pop()));for(const[n,x]of[...text.map(f=>[path.relative(D,f),fs.readFileSync(f,'utf8')]),['the text of the cards',JSON.stringify(SITE)]])for(const m of x.matchAll(/\b[a-z][a-z0-9]*(?:-[a-z0-9]+)*-rs\b/g))A(known.has(m[0]),`${n}: ${m[0]} is not a public project`);
 if(bad)process.exit(1);console.log('PASS',projects.length,'projects,',text.length,'text files, every link known, every file present');

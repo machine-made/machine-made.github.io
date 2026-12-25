@@ -8,7 +8,7 @@
 | Visibility | public |
 | Stage | live |
 | Gate now | `mise run check` and `mise run browser` pass |
-| Next task | Remove `generator/`, which nothing uses any more |
+| Next task | none |
 | Blocked by | nothing |
 | Last green CI | none yet |
 | Owner model | to assign |

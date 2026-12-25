@@ -34,6 +34,10 @@
 - [Every word is a push](https://every-word-is-a-push.vercel.app): the field of science of a text, with liblinear-rs
 - [Live racing line](https://live-racing-line.vercel.app): the path of a race car, with osqp-rs
 
+## Algebraic Patterns, numerical studies
+
+- [The data layout mattered more than the language](https://machine-made.github.io/patterns/data-layout/): one solver in nine languages, same bits, and what a better data layout saves
+
 ## Sites
 
 - [openfluids](https://openfluids.github.io/)

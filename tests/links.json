@@ -5,6 +5,9 @@
     "https://openfluids.github.io/",
     "https://boringquantsystems.github.io/",
     "https://machine-made.github.io/type/",
+    "https://machine-made.github.io/patterns/",
+    "https://machine-made.github.io/patterns/data-layout/",
+    "https://en.wikisource.org/wiki/Scientific_Memoirs/3/Sketch_of_the_Analytical_Engine_invented_by_Charles_Babbage,_Esq./Notes_by_the_Translator",
     "https://github.com/machine-made",
     "https://github.com/machine-made/minuit2-rs",
     "https://github.com/machine-made/libsvm-rs",
@@ -32,6 +35,7 @@
   "plain": [
     "http://www.w3.org/2000/svg",
     "https://machine-made.github.io/og.jpg",
+    "https://machine-made.github.io/patterns/og.jpg",
     "https://github.com/machine-made/"
   ],
   "words": [

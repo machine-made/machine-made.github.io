@@ -1,10 +1,6 @@
 # machine-made
 
-> A home-built, asynchronous factory for scientific software.
-
-## Type
-
-- [type](https://github.com/machine-made/type): Weft, Sans, Heddle and Warp, typefaces made by code ([site](https://machine-made.github.io/type/))
+> Scientific software, made right.
 
 ## Science and numerics
 
@@ -24,15 +20,22 @@
 - [pi-rethread](https://github.com/machine-made/pi-rethread): hand work to a fresh Pi session
 - [tex2speech](https://github.com/machine-made/tex2speech): LaTeX and Markdown as spoken words
 
-## Desktop
+## Desktop and type
 
 - [pdf-next](https://github.com/machine-made/pdf-next): a PDF viewer that reloads when the file changes
 - [vscode-pdf-next](https://github.com/machine-made/vscode-pdf-next): PDF viewing in VS Code
 - [vscode-diff-next](https://github.com/machine-made/vscode-diff-next): branch and workspace diffs in VS Code
+- [type](https://github.com/machine-made/type): Weft, Sans, Heddle and Warp, made by code ([site](https://machine-made.github.io/type/))
+
+## Demos
+
+- [Fit the sky](https://fit-the-sky.vercel.app): galaxies in a Hubble photo, with minuit2-rs
+- [Teach a map](https://teach-a-map.vercel.app): ships in a satellite photo, with libsvm-rs
+- [Every word is a push](https://every-word-is-a-push.vercel.app): the field of science of a text, with liblinear-rs
+- [Live racing line](https://live-racing-line.vercel.app): the path of a race car, with osqp-rs
 
 ## Sites
 
-- [machine-made](https://machine-made.github.io/)
 - [openfluids](https://openfluids.github.io/)
 - [BoringQuantSystems](https://boringquantsystems.github.io/)
 - [type](https://machine-made.github.io/type/)

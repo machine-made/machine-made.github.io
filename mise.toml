@@ -1,0 +1,10 @@
+[tools]
+node = "26.14.0"
+
+[tasks.check]
+description = "Check the links, pictures, fonts and words of the page, the physics of the black hole, and the syntax of every script"
+run = ["node tests/site.js", "node tests/physics.js", "for f in docs/*.js tests/*.js; do node --check \"$f\" || exit 1; done"]
+
+[tasks.browser]
+description = "Check motion, pause, layout and the pictures without WebGL in Chromium (needs the playwright package)"
+run = "node tests/browser.js"

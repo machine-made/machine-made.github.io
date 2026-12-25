@@ -1,0 +1,28 @@
+/* checks the files of the page: links, pictures, fonts, words. No network, no browser. */
+const fs=require('fs'),path=require('path'),vm=require('vm');const D=path.join(__dirname,'..','docs'),rd=f=>fs.readFileSync(path.join(D,f),'utf8');
+let bad=0;const A=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
+const L=JSON.parse(fs.readFileSync(path.join(__dirname,'links.json')));
+const box=vm.createContext({});vm.runInContext(rd('site.js')+';this.SITE=SITE',box);const SITE=box.SITE;
+const html=rd('index.html'),nf=rd('404.html'),llms=rd('llms.txt'),projects=SITE.groups.flatMap(g=>g[1]);
+/* every project: a public repository from links.json, a 3D object, a picture, a line in llms.txt */
+const models=rd('models.js');
+for(const p of projects){const[n]=p,u=p[5]||SITE.url+n;A(L.links.includes(u),`${u} is not in tests/links.json`);A(new RegExp(`^'?${n}'?\\(g\\)`,'m').test(models),`${n} has no object in models.js`);A(fs.existsSync(path.join(D,'img',n+'.jpg')),`img/${n}.jpg is missing`);A(llms.includes(`[${n}](${u})`),`llms.txt does not list ${n}`)}
+A(new Set(projects.map(p=>p[0])).size==projects.length,'a project is listed twice');
+/* no address outside links.json, in any text file */
+const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+const text=walk(D).filter(f=>/\.(html|js|txt|svg)$/.test(f)&&!/OFL/.test(f));
+for(const f of text){const t=fs.readFileSync(f,'utf8');for(const m of t.matchAll(/https?:\/\/[^\s"'`)<>]+/g))A(L.links.includes(m[0])||L.plain.includes(m[0]),`${path.relative(D,f)}: ${m[0]} is not in tests/links.json`);
+ for(const w of L.words)A(!new RegExp(w,'i').test(t),`${path.relative(D,f)}: holds a word that must not be there: ${w}`)}
+/* files that the page loads exist, and come from this site */
+for(const[f,t]of[['index.html',html],['404.html',nf]])for(const m of t.matchAll(/(?:src|href)="([^"#]+)"|url\(["']?([^"')]+)["']?\)/g)){const u=m[1]||m[2];if(/^https?:/.test(u)){const tag=(t.slice(0,m.index).match(/<[^<>]*$/)||[''])[0];A(!m[2]&&(/^<a\s/.test(tag)||/^<link\s[^>]*rel="canonical"/.test(tag)),`${f} loads ${u} from another site`);continue}/* the address as a browser resolves it, so that ../ cannot reach a file that is not published */const at=decodeURIComponent(new URL(u,'https://machine-made.github.io/').pathname);A(fs.existsSync(path.join(D,at=='/'?'index.html':at)),`${f}: ${u} is missing`)}
+for(const m of html.matchAll(/<img [^>]*>/g))A(/alt="[^"]+"/.test(m[0]),'a picture has no text for screen readers');
+for(const f of['title>','name="description"','rel="canonical"','property="og:image"'])A(html.includes(f),`index.html has no ${f}`);
+/* the demos live on their own page */
+const at=html.indexOf('<div id="demos"');A(!/vercel\.app/.test(at<0?html:html.slice(0,at)+html.slice(html.indexOf('</main>',at))),'the home page links a demo outside the demos page');
+/* every font ships its licence */
+for(const f of fs.readdirSync(path.join(D,'fonts')).filter(f=>/\.woff2$/.test(f)))A(fs.existsSync(path.join(D,'fonts',`mm-${f.slice(0,-6)}-OFL.txt`)),`the font ${f} has no licence file`);
+for(const[p,u]of Object.entries(L.redirects||{}))A(rd(p+'/index.html').includes(`content="0; url=${u}"`),`/${p}/ must forward to ${u}`);
+/* MM_DENY_FILE: names kept outside this repository, one per line, that no file may hold */
+const plain=t=>t+'\n'+t.replace(/&#x([0-9a-f]+);?|&#(\d+);?/gi,(m,h,d)=>{const c=h?parseInt(h,16):+d;return c<=0x10ffff?String.fromCodePoint(c):m}).replace(/<[^>]*>/g,''); /* as written, and as a reader sees it */
+if(process.env.MM_DENY_FILE)for(const w of fs.readFileSync(process.env.MM_DENY_FILE,'utf8').split('\n').map(w=>w.trim()).filter(w=>w&&w[0]!='#')){const k=w.toLowerCase();for(const f of walk(D)){const n=path.relative(D,f);A(!n.toLowerCase().includes(k)&&!(text.includes(f)&&plain(fs.readFileSync(f,'utf8')).toLowerCase().includes(k)),`${n}: holds a name from the deny file`)}}
+if(bad)process.exit(1);console.log('PASS',projects.length,'projects,',text.length,'text files, every link known, every file present');

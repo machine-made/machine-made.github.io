@@ -1,0 +1,49 @@
+{
+  "about": "Every address the page may hold. Add a project here only when its repository is public.",
+  "links": [
+    "https://machine-made.github.io/",
+    "https://openfluids.github.io/",
+    "https://boringquantsystems.github.io/",
+    "https://machine-made.github.io/type/",
+    "https://github.com/machine-made",
+    "https://github.com/machine-made/minuit2-rs",
+    "https://github.com/machine-made/libsvm-rs",
+    "https://github.com/machine-made/liblinear-rs",
+    "https://github.com/machine-made/osqp-rs",
+    "https://github.com/machine-made/nebula-quanta",
+    "https://github.com/machine-made/nanochat-rs",
+    "https://github.com/machine-made/alexandria",
+    "https://github.com/machine-made/bun-do",
+    "https://github.com/machine-made/fortran-lsp",
+    "https://github.com/machine-made/pi-effort",
+    "https://github.com/machine-made/pi-rethread",
+    "https://github.com/machine-made/tex2speech",
+    "https://github.com/machine-made/pdf-next",
+    "https://github.com/machine-made/vscode-pdf-next",
+    "https://github.com/machine-made/vscode-diff-next",
+    "https://github.com/machine-made/type",
+    "https://fit-the-sky.vercel.app",
+    "https://teach-a-map.vercel.app",
+    "https://every-word-is-a-push.vercel.app",
+    "https://live-racing-line.vercel.app",
+    "https://openfluids.github.io/chaos-atlas/",
+    "https://github.com/openfluids/dynachaos"
+  ],
+  "plain": [
+    "http://www.w3.org/2000/svg",
+    "https://machine-made.github.io/og.jpg",
+    "https://github.com/machine-made/"
+  ],
+  "words": [
+    "factory",
+    "claude\\.ai",
+    "\\btokens\\b",
+    "\\$[0-9]",
+    "homebrew-tap",
+    "mock-up"
+  ],
+  "redirects": {
+    "chaos-atlas": "https://openfluids.github.io/chaos-atlas/",
+    "dynachaos": "https://github.com/openfluids/dynachaos"
+  }
+}

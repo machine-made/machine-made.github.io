@@ -1,191 +1,56 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>machine-made</title><meta name="description" content="A home-built, asynchronous factory for scientific software."><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a0a0b"><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/touch.png"><meta property="og:type" content="website"><meta property="og:title" content="machine-made"><meta property="og:description" content="A home-built, asynchronous factory for scientific software."><meta property="og:url" content="https://machine-made.github.io/"><meta property="og:image" content="https://machine-made.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="machine-made"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="fonts/weft.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesizes="(min-width: 1264px) 1200px, calc(100vw - 32px)" imagesrcset="img/banner-machine-made-704.avif 704w, img/banner-machine-made-1408.avif 1408w"><style>@font-face{font-family:"mm Weft";src:url(fonts/weft.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:"mm Sans";src:url(fonts/sans.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
-:root{--ground:#0a0a0b;--surface:#141416;--line:#26262a;--text:#ecebe6;--muted:#8b8b90;--accent:#e5251c}</style><style>:root {
-  --step--1: 0.8rem;
-  --step-0: 1rem;
-  --step-1: 1.25rem;
-  --step-2: 1.5625rem;
-  --step-3: 1.953rem;
-  --step-4: 2.441rem;
-  --step-5: 3.052rem;
-  --t-line: clamp(1.5625rem, 1.391rem + 0.702vw, 1.953rem);
-  --t-display: clamp(1.953rem, 1.472rem + 1.975vw, 3.052rem);
-  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
-  --side: var(--sp-4);
-  --gutter: var(--sp-5);
-  --max: 1200px;
-  --bar1: 40px;
-  --bar2: 64px;
-  --b1h: 41px;
-  --f-weft: "mm Weft", ui-monospace, monospace;
-  --f-sans: "mm Sans", system-ui, sans-serif;
-  --f-heddle: "mm Heddle", "mm Sans", system-ui, sans-serif;
-  --f-warp: "mm Warp", serif;
-  --ease: cubic-bezier(0.2, 0, 0, 1);
-}
-@media (min-width: 720px) { :root { --side: var(--sp-5); } }
-@media (min-width: 1100px) { :root { --side: var(--sp-6); } }
-*, *::before, *::after { box-sizing: border-box; }
-html { color-scheme: dark; background: var(--ground); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-padding-block-start: calc(var(--bar2) + var(--sp-4)); }
-body { margin: 0; min-height: 100dvh; background: var(--ground); color: var(--text); font: 400 var(--step-0)/1.5 var(--f-sans); }
-h1, h2, h3, p, ul, ol, figure { margin: 0; }
-ul, ol { padding: 0; list-style: none; }
-img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-.wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--side)); margin-inline: auto; padding-left: max(var(--side), env(safe-area-inset-left)); padding-right: max(var(--side), env(safe-area-inset-right)); }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: absolute; top: calc(-1 * var(--sp-8)); left: var(--sp-4); z-index: 10; padding: var(--sp-2) var(--sp-4); background: var(--text); color: var(--ground); font: 400 var(--step--1)/1 var(--f-weft); }
-.skip:focus { top: var(--sp-2); }
-.n { font-family: var(--f-weft); font-variant-numeric: tabular-nums; font-feature-settings: "ss01" 1; }
-.b1 { border-bottom: 1px solid var(--line); }
-.b1 ul { display: flex; align-items: center; gap: var(--sp-5); height: var(--bar1); font: 400 var(--step--1)/1 var(--f-weft); white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
-.b1 ul::-webkit-scrollbar { display: none; }
-.b1 li { flex: none; height: 100%; }
-.b1 a, .b1 span { display: inline-flex; align-items: center; height: 100%; color: var(--muted); }
-@media (hover: hover) { .b1 a:hover { color: var(--text); } }
-.b1 [aria-current] { color: var(--text); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
-.b2 { position: sticky; top: 0; z-index: 5; background: var(--ground); border-bottom: 1px solid transparent; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .b2 { animation: b2-line linear both; animation-timeline: scroll(root); animation-range: var(--b1h) calc(var(--b1h) + 1px); }
-    @keyframes b2-line { to { border-bottom-color: var(--line); } }
-  }
-}
-.b2 .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-5); height: var(--bar2); }
-.logo { display: inline-flex; align-items: center; gap: var(--sp-3); flex: none; color: var(--text); }
-.logo img, .logo svg { width: 28px; height: 28px; border-radius: 4px; }
-.logo svg { fill: currentColor; border-radius: 0; }
-.logo .r { fill: var(--accent); }
-.wm { font: 650 var(--step-2)/1 var(--f-heddle); letter-spacing: -0.01em; font-stretch: 100%; }
-.secs { display: flex; align-items: center; gap: var(--sp-5); min-width: 0; font: 400 var(--step--1)/1 var(--f-weft); white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
-.secs::-webkit-scrollbar { display: none; }
-.secs a { display: inline-flex; align-items: center; height: 44px; position: relative; flex: none; }
-@media (hover: hover) { .secs a:hover { color: var(--muted); } }
-.secs [aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--sp-2); height: 2px; background: var(--accent); }
-@media (max-width: 719px) {
-  .b1 ul { flex-wrap: wrap; height: auto; column-gap: var(--sp-4); row-gap: 0; padding-block: var(--sp-1); overflow: visible; }
-  .b1 li { height: 44px; }
-  :root { --b1h: 97px; }
-  .logo { min-height: 44px; }
-  .secs { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - var(--sp-6)), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - var(--sp-6)), transparent); padding-right: var(--sp-6); }
-  .b2 .wrap { justify-content: flex-start; gap: var(--sp-4); }
-  .secs { gap: var(--sp-4); }
-}
-.banner { margin-top: var(--sp-5); }
-.banner img { width: 100%; aspect-ratio: 1408 / 469; object-fit: cover; -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); }
-@media (max-width: 719px) { .banner img { aspect-ratio: 1240 / 469; } }
-.line { margin-top: var(--sp-6); max-width: 28em; font-weight: 400; font-size: var(--t-line); line-height: 1.25; text-wrap: pretty; hyphens: none; }
-@media (min-width: 720px) { .line { text-wrap: balance; } }
-.line.weft { font-family: var(--f-weft); }
-.line.heddle { font-family: var(--f-heddle); font-weight: 400; letter-spacing: -0.01em; }
-.line.warp { font-family: var(--f-warp); letter-spacing: -0.01em; }
-.nb { white-space: nowrap; }
-.warp { font-variant-numeric: oldstyle-nums proportional-nums; }
-.warp .sc { font-variant-caps: all-small-caps; letter-spacing: 0.04em; }
-.fit1 { white-space: nowrap; }
-@media (max-width: 519px) { .heddle.fit1, .wm { font-stretch: 80%; } }
-.row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); margin-top: var(--sp-7); padding-top: var(--sp-5); border-top: 1px solid var(--line); }
-.row.tight { margin-top: var(--sp-6); }
-.row > * { grid-column: 4 / 13; min-width: 0; }
-.row > .lbl { grid-column: 1 / 4; }
-.lbl { display: flex; align-items: center; align-self: start; gap: var(--sp-2); min-height: 20px; font: 400 var(--step--1)/1.4 var(--f-weft); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
-.mk { flex: none; width: 11px; height: 11px; }
-.mk .o { fill: var(--line); }
-.mk .on { fill: var(--accent); }
-@media (max-width: 859px) {
-  .row > *, .row > .lbl { grid-column: 1 / -1; }
-  .row > .lbl { margin-bottom: var(--sp-4); }
-}
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6) var(--gutter); }
-.grid.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 999px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 520px) { .grid.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 519px) { .grid, .grid.g2 { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } }
-.plate { display: grid; align-content: start; min-width: 0; }
-.pic { display: block; border-radius: 2px; }
-.pic img, .tile { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 2px; outline: 1px solid var(--line); outline-offset: -1px; }
-.ds { margin-top: var(--sp-2); font: 400 var(--step-0)/1.4 var(--f-sans); color: var(--muted); text-wrap: pretty; }
-.facts { margin-top: var(--sp-1); font: 400 var(--step--1)/1.4 var(--f-weft); color: var(--muted); font-variant-numeric: tabular-nums; font-feature-settings: "ss01" 1; font-variation-settings: "FRAG" 0; }
-.facts { overflow: hidden; }
-.facts > span { display: inline-flex; flex-wrap: wrap; margin-left: calc(-1 * var(--sp-4)); }
-.facts > span > span { white-space: nowrap; }
-.facts > span > span::before { content: "\00b7"; display: inline-block; width: var(--sp-4); text-align: center; }
-a.u, .ds a { color: var(--text); text-decoration: underline 1px var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: from-font; }
-.ds a { display: inline-block; padding-block: var(--sp-3); margin-block: calc(-1 * var(--sp-3)); }
-@media (hover: hover) {
-  .plate:hover .pic img, .plate:hover .tile { filter: brightness(1.02); }
-  .plate:hover .facts { font-variation-settings: "FRAG" 40; }
-}
-.plate:focus-within .facts { font-variation-settings: "FRAG" 40; }
-@media (prefers-reduced-motion: no-preference) {
-  .pic img, .tile { transition: filter 240ms var(--ease); }
-  .facts { transition: font-variation-settings 240ms var(--ease); }
-}
-@media (prefers-reduced-motion: reduce) { .plate:focus-within .facts { font-variation-settings: "FRAG" 0; } }
-@media (hover: hover) and (prefers-reduced-motion: reduce) { .plate:hover .facts { font-variation-settings: "FRAG" 0; } }
-.latest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4) var(--gutter); }
-.latest.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.latest.n1 { grid-template-columns: minmax(0, 1fr); }
-.latest.n2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.latest.n1 li { grid-template-columns: auto auto; justify-content: start; align-items: baseline; gap: var(--sp-4); }
-.latest li { display: grid; gap: var(--sp-1); min-width: 0; }
-.latest a { justify-self: start; color: var(--text); text-decoration: underline 1px var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: from-font; }
-.latest .facts { margin-top: 0; }
-@media (max-width: 859px) { .latest.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 519px) {
-  .latest, .latest.n1, .latest.n2, .latest.n4 { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
-  .latest li, .latest.n1 li { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--sp-4); padding-block: var(--sp-3); border-bottom: 1px solid var(--line); }
-  .latest a { padding-block: var(--sp-3); margin-block: calc(-1 * var(--sp-3)); }
-}
-footer { margin-top: var(--sp-8); padding-bottom: max(var(--sp-6), env(safe-area-inset-bottom)); }
-footer .fl { padding-top: var(--sp-4); border-top: 1px solid var(--line); overflow: hidden; }
-footer ul { display: flex; flex-wrap: wrap; align-items: center; margin-left: calc(-1 * var(--sp-6)); font: 400 var(--step--1)/1 var(--f-weft); color: var(--muted); }
-footer li { display: inline-flex; align-items: center; }
-footer li::before { content: "\00b7"; width: var(--sp-6); text-align: center; }
-footer a { display: inline-flex; align-items: center; min-height: 44px; }
-@media (hover: hover) { footer a:hover { color: var(--text); } }
-.tester { display: grid; gap: 0; }
-.trow { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--sp-4); border-bottom: 1px solid var(--line); }
-.trow:first-child { padding-top: 0; }
-.tmeta { grid-column: 1 / 4; display: grid; align-content: start; gap: var(--sp-2); font: 400 var(--step--1)/1.4 var(--f-weft); color: var(--muted); }
-.tmeta b { font-weight: 400; color: var(--text); }
-.tline { grid-column: 4 / 13; min-width: 0; font-size: var(--t-display); line-height: 1.1; overflow-wrap: break-word; outline-offset: var(--sp-1); caret-color: var(--text); }
-.tline.weft { font-family: var(--f-weft); }
-.tline.sans { font-family: var(--f-sans); letter-spacing: -0.01em; }
-.tline.heddle { font-family: var(--f-heddle); letter-spacing: -0.01em; }
-.tline.warp { font-family: var(--f-warp); }
-.full .tline.weft { font-family: "mm Weft Full", var(--f-weft); }
-.full .tline.sans { font-family: "mm Sans Full", var(--f-sans); }
-.full .tline.heddle { font-family: "mm Heddle Full", var(--f-heddle); }
-.full .tline.warp { font-family: "mm Warp Full", var(--f-warp); }
-.tin { display: none; width: 100%; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: 2px; background: var(--surface); color: var(--text); font: 400 var(--step-0)/1.5 var(--f-sans); }
-.tin::placeholder { color: var(--muted); }
-.js .tin { display: block; }
-.tester { grid-column: 1 / 13; margin-top: var(--sp-5); }
-.ctl { display: none; grid-template-columns: minmax(0, 1fr) 3.5em; align-items: center; gap: var(--sp-2); }
-.js .ctl { display: grid; }
-.ctl span { grid-column: 1 / -1; }
-.ctl input { width: 100%; margin: 0; accent-color: var(--text); }
-.ctl output { text-align: end; color: var(--text); }
-@media (max-width: 859px) {
-  .tmeta, .tline { grid-column: 1 / -1; }
-  .tmeta { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); margin-bottom: var(--sp-3); }
-  .tmeta b { grid-column: 1 / -1; }
-}
-.tile { display: grid; align-items: center; justify-items: start; padding-inline: var(--sp-5); background: var(--surface); color: var(--text); overflow: hidden; white-space: nowrap; font-size: var(--step-4); line-height: 1; }
-.tile.weft { font-family: var(--f-weft); font-feature-settings: "ss01" 1; }
-.tile.sans { font-family: var(--f-sans); font-weight: 500; letter-spacing: -0.02em; }
-.tile.heddle { font-family: var(--f-heddle); font-weight: 700; }
-.tile.warp { font-family: var(--f-warp); }
-@media (max-width: 389px) { .tile { font-size: var(--step-3); } .heddle.fit1 { font-stretch: 70%; } }
-.table { border-top: 1px solid var(--line); }
-.table li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--sp-4); padding-block: var(--sp-3); border-bottom: 1px solid var(--line); }
-.table .k { font: 400 var(--step--1)/1.9 var(--f-weft); color: var(--muted); }
-.table p { max-width: 66ch; }
-.more { margin-top: var(--sp-5); }
-@media (max-width: 519px) { .table li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
-.nf { min-height: 50dvh; }
-.nf p + p { margin-top: var(--sp-4); }
-</style></head>
-<body><a class="skip" href="#main">Skip to content</a><nav class="b1" aria-label="Sites"><ul class="wrap"><li><span aria-current="page">machine-made</span></li><li><a href="https://openfluids.github.io/">openfluids</a></li><li><a href="https://boringquantsystems.github.io/">BoringQuantSystems</a></li><li><a href="https://machine-made.github.io/type/">type</a></li></ul></nav><header class="b2"><div class="wrap"><a class="logo" href="./" aria-label="machine-made home"><svg viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect x="0" y="0" width="8" height="8"/><rect x="11" y="0" width="8" height="8"/><rect x="22" y="0" width="8" height="8"/><rect x="0" y="11" width="8" height="8"/><rect class="r" x="11" y="11" width="8" height="8"/><rect x="22" y="11" width="8" height="8"/><rect x="0" y="22" width="8" height="8"/><rect x="11" y="22" width="8" height="8"/><rect x="22" y="22" width="8" height="8"/></svg></a><nav class="secs" aria-label="Sections"><a href="#g-type">Type</a><a href="#g-science-and-numerics">Science</a><a href="#g-tools-for-agents">Agents</a><a href="#g-desktop">Desktop</a><a href="https://github.com/machine-made">GitHub</a></nav></div></header><main id="main" class="wrap"><h1 class="banner"><picture><source type="image/avif" srcset="img/banner-machine-made-704.avif 704w, img/banner-machine-made-1408.avif 1408w" sizes="(min-width: 1264px) 1200px, calc(100vw - 32px)"><img src="img/banner-machine-made-1408.jpg" srcset="img/banner-machine-made-704.jpg 704w, img/banner-machine-made-1408.jpg 1408w" sizes="(min-width: 1264px) 1200px, calc(100vw - 32px)" width="1408" height="469" alt="machine-made" decoding="async" fetchpriority="high"></picture></h1><p class="line weft">A <span class="nb">home-built</span>, asynchronous factory for scientific software.</p><section class="row tight" aria-labelledby="g-latest"><h2 class="lbl" id="g-latest"><svg class="mk" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect class="o" x="0" y="0" width="8" height="8"/><rect class="o" x="11" y="0" width="8" height="8"/><rect class="o" x="22" y="0" width="8" height="8"/><rect class="o" x="0" y="11" width="8" height="8"/><rect class="on" x="11" y="11" width="8" height="8"/><rect class="o" x="22" y="11" width="8" height="8"/><rect class="o" x="0" y="22" width="8" height="8"/><rect class="o" x="11" y="22" width="8" height="8"/><rect class="o" x="22" y="22" width="8" height="8"/></svg><span>Latest</span></h2><ol class="latest n3"><li><a href="https://github.com/machine-made/libsvm-rs/releases/tag/v0.9.4">libsvm-rs</a><p class="facts"><span><span>v0.9.4</span><span><time datetime="2026-12-23">23 Dec</time></span></span></p></li><li><a href="https://github.com/machine-made/pdf-next/releases/tag/v0.19.2">pdf-next</a><p class="facts"><span><span>v0.19.2</span><span><time datetime="2026-12-19">19 Dec</time></span></span></p></li><li><a href="https://github.com/machine-made/minuit2-rs/releases/tag/v0.7.1">minuit2-rs</a><p class="facts"><span><span>v0.7.1</span><span><time datetime="2026-12-16">16 Dec</time></span></span></p></li></ol></section><section class="row" aria-labelledby="g-type"><h2 class="lbl" id="g-type"><svg class="mk" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect class="o" x="0" y="0" width="8" height="8"/><rect class="o" x="11" y="0" width="8" height="8"/><rect class="o" x="22" y="0" width="8" height="8"/><rect class="o" x="0" y="11" width="8" height="8"/><rect class="on" x="11" y="11" width="8" height="8"/><rect class="o" x="22" y="11" width="8" height="8"/><rect class="o" x="0" y="22" width="8" height="8"/><rect class="o" x="11" y="22" width="8" height="8"/><rect class="o" x="22" y="22" width="8" height="8"/></svg><span>Type</span></h2><ul class="grid"><li class="plate"><a class="pic" href="https://github.com/machine-made/type" aria-label="type"><picture><source type="image/avif" srcset="img/type-352.avif 352w, img/type-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/type-704.jpg" srcset="img/type-352.jpg 352w, img/type-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">Weft, Sans, Heddle and Warp, typefaces made by code <a href="https://machine-made.github.io/type/" aria-label="type site">site</a></p><p class="facts"><span><span>Python</span><span>warp-v0.3.0</span><span><time datetime="2026-12-11">11 Dec</time></span></span></p></li></ul></section><section class="row" aria-labelledby="g-science-and-numerics"><h2 class="lbl" id="g-science-and-numerics"><svg class="mk" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect class="o" x="0" y="0" width="8" height="8"/><rect class="o" x="11" y="0" width="8" height="8"/><rect class="o" x="22" y="0" width="8" height="8"/><rect class="o" x="0" y="11" width="8" height="8"/><rect class="on" x="11" y="11" width="8" height="8"/><rect class="o" x="22" y="11" width="8" height="8"/><rect class="o" x="0" y="22" width="8" height="8"/><rect class="o" x="11" y="22" width="8" height="8"/><rect class="o" x="22" y="22" width="8" height="8"/></svg><span>Science and numerics</span></h2><ul class="grid"><li class="plate"><a class="pic" href="https://github.com/machine-made/minuit2-rs" aria-label="minuit2-rs"><picture><source type="image/avif" srcset="img/minuit2-rs-352.avif 352w, img/minuit2-rs-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/minuit2-rs-704.jpg" srcset="img/minuit2-rs-352.jpg 352w, img/minuit2-rs-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">CERN ROOT Minuit2 in Rust</p><p class="facts"><span><span>Rust</span><span>v0.7.1</span><span><time datetime="2026-12-23">23 Dec</time></span></span></p></li><li class="plate"><a class="pic" href="https://github.com/machine-made/libsvm-rs" aria-label="libsvm-rs"><picture><source type="image/avif" srcset="img/libsvm-rs-352.avif 352w, img/libsvm-rs-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/libsvm-rs-704.jpg" srcset="img/libsvm-rs-352.jpg 352w, img/libsvm-rs-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">LIBSVM in Rust</p><p class="facts"><span><span>Rust</span><span>v0.9.4</span><span><time datetime="2026-12-23">23 Dec</time></span></span></p></li><li class="plate"><a class="pic" href="https://github.com/machine-made/liblinear-rs" aria-label="liblinear-rs"><picture><source type="image/avif" srcset="img/liblinear-rs-352.avif 352w, img/liblinear-rs-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/liblinear-rs-704.jpg" srcset="img/liblinear-rs-352.jpg 352w, img/liblinear-rs-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">LIBLINEAR in Rust</p><p class="facts"><span><span>Rust</span><span>v0.0.1</span><span><time datetime="2026-12-23">23 Dec</time></span></span></p></li><li class="plate"><a class="pic" href="https://github.com/machine-made/osqp-rs" aria-label="osqp-rs"><picture><source type="image/avif" srcset="img/osqp-rs-352.avif 352w, img/osqp-rs-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/osqp-rs-704.jpg" srcset="img/osqp-rs-352.jpg 352w, img/osqp-rs-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">OSQP in Rust</p><p class="facts"><span><span>Rust</span><span>unreleased</span><span><time datetime="2026-12-22">22 Dec</time></span></span></p></li><li class="plate"><a class="pic" href="https://github.com/machine-made/nebula-quanta" aria-label="nebula-quanta"><picture><source type="image/avif" srcset="img/nebula-quanta-352.avif 352w, img/nebula-quanta-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/nebula-quanta-704.jpg" srcset="img/nebula-quanta-352.jpg 352w, img/nebula-quanta-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">Barnes-Hut N-body simulation</p><p class="facts"><span><span>Rust</span><span>unreleased</span><span><time datetime="2026-12-07">7 Dec</time></span></span></p></li><li class="plate"><a class="pic" href="https://github.com/machine-made/nanochat-rs" aria-label="nanochat-rs"><picture><source type="image/avif" srcset="img/nanochat-rs-352.avif 352w, img/nanochat-rs-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/nanochat-rs-704.jpg" srcset="img/nanochat-rs-352.jpg 352w, img/nanochat-rs-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">small language models trained in Rust</p><p class="facts"><span><span>Rust</span><span>unreleased</span><span><time datetime="2026-12-07">7 Dec</time></span></span></p></li></ul></section><section class="row" aria-labelledby="g-tools-for-agents"><h2 class="lbl" id="g-tools-for-agents"><svg class="mk" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect class="o" x="0" y="0" width="8" height="8"/><rect class="o" x="11" y="0" width="8" height="8"/><rect class="o" x="22" y="0" width="8" height="8"/><rect class="o" x="0" y="11" width="8" height="8"/><rect class="on" x="11" y="11" width="8" height="8"/><rect class="o" x="22" y="11" width="8" height="8"/><rect class="o" x="0" y="22" width="8" height="8"/><rect class="o" x="11" y="22" width="8" height="8"/><rect class="o" x="22" y="22" width="8" height="8"/></svg><span>Tools for agents</span></h2><ul class="grid"><li class="plate"><a class="pic" href="https://github.com/machine-made/alexandria" aria-label="alexandria"><picture><source type="image/avif" srcset="img/alexandria-352.avif 352w, img/alexandria-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/alexandria-704.jpg" srcset="img/alexandria-352.jpg 352w, img/alexandria-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">a research library agents search over MCP</p><p class="facts"><span><span>Python</span><span>unreleased</span><span><time datetime="2026-12-07">7 Dec</time></span></span></p></li><li class="plate"><a class="pic" href="https://github.com/machine-made/bun-do" aria-label="bun-do"><picture><source type="image/avif" srcset="img/bun-do-352.avif 352w, img/bun-do-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/bun-do-704.jpg" srcset="img/bun-do-352.jpg 352w, img/bun-do-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">a todo list for people and agents</p><p class="facts"><span><span>HTML</span><span>v1.4.0</span><span><time datetime="2026-12-07">7 Dec</time></span></span></p></li><li class="plate"><a class="pic" href="https://github.com/machine-made/fortran-lsp" aria-label="fortran-lsp"><picture><source type="image/avif" srcset="img/fortran-lsp-352.avif 352w, img/fortran-lsp-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/fortran-lsp-704.jpg" srcset="img/fortran-lsp-352.jpg 352w, img/fortran-lsp-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">Fortran for Claude</p><p class="facts"><span><span>Python</span><span>unreleased</span><span><time datetime="2026-12-07">7 Dec</time></span></span></p></li><li class="plate"><a class="pic" href="https://github.com/machine-made/pi-effort" aria-label="pi-effort"><picture><source type="image/avif" srcset="img/pi-effort-352.avif 352w, img/pi-effort-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/pi-effort-704.jpg" srcset="img/pi-effort-352.jpg 352w, img/pi-effort-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">thinking effort for Pi</p><p class="facts"><span><span>TypeScript</span><span>v0.1.0</span><span><time datetime="2026-12-07">7 Dec</time></span></span></p></li><li class="plate"><a class="pic" href="https://github.com/machine-made/pi-rethread" aria-label="pi-rethread"><picture><source type="image/avif" srcset="img/pi-rethread-352.avif 352w, img/pi-rethread-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/pi-rethread-704.jpg" srcset="img/pi-rethread-352.jpg 352w, img/pi-rethread-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">hand work to a fresh Pi session</p><p class="facts"><span><span>TypeScript</span><span>unreleased</span><span><time datetime="2026-12-07">7 Dec</time></span></span></p></li><li class="plate"><a class="pic" href="https://github.com/machine-made/tex2speech" aria-label="tex2speech"><picture><source type="image/avif" srcset="img/tex2speech-352.avif 352w, img/tex2speech-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/tex2speech-704.jpg" srcset="img/tex2speech-352.jpg 352w, img/tex2speech-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">LaTeX and Markdown as spoken words</p><p class="facts"><span><span>Rust</span><span>v0.0.1</span><span><time datetime="2026-12-08">8 Dec</time></span></span></p></li></ul></section><section class="row" aria-labelledby="g-desktop"><h2 class="lbl" id="g-desktop"><svg class="mk" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect class="o" x="0" y="0" width="8" height="8"/><rect class="o" x="11" y="0" width="8" height="8"/><rect class="o" x="22" y="0" width="8" height="8"/><rect class="o" x="0" y="11" width="8" height="8"/><rect class="on" x="11" y="11" width="8" height="8"/><rect class="o" x="22" y="11" width="8" height="8"/><rect class="o" x="0" y="22" width="8" height="8"/><rect class="o" x="11" y="22" width="8" height="8"/><rect class="o" x="22" y="22" width="8" height="8"/></svg><span>Desktop</span></h2><ul class="grid"><li class="plate"><a class="pic" href="https://github.com/machine-made/pdf-next" aria-label="pdf-next"><picture><source type="image/avif" srcset="img/pdf-next-352.avif 352w, img/pdf-next-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/pdf-next-704.jpg" srcset="img/pdf-next-352.jpg 352w, img/pdf-next-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">a PDF viewer that reloads when the file changes</p><p class="facts"><span><span>JavaScript</span><span>v0.19.2</span><span><time datetime="2026-12-19">19 Dec</time></span></span></p></li><li class="plate"><a class="pic" href="https://github.com/machine-made/vscode-pdf-next" aria-label="vscode-pdf-next"><picture><source type="image/avif" srcset="img/vscode-pdf-next-352.avif 352w, img/vscode-pdf-next-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/vscode-pdf-next-704.jpg" srcset="img/vscode-pdf-next-352.jpg 352w, img/vscode-pdf-next-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">PDF viewing in VS Code</p><p class="facts"><span><span>JavaScript</span><span>v2.7.0</span><span><time datetime="2026-12-20">20 Dec</time></span></span></p></li><li class="plate"><a class="pic" href="https://github.com/machine-made/vscode-diff-next" aria-label="vscode-diff-next"><picture><source type="image/avif" srcset="img/vscode-diff-next-352.avif 352w, img/vscode-diff-next-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/vscode-diff-next-704.jpg" srcset="img/vscode-diff-next-352.jpg 352w, img/vscode-diff-next-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">branch and workspace diffs in VS Code</p><p class="facts"><span><span>TypeScript</span><span>v0.10.1</span><span><time datetime="2026-12-20">20 Dec</time></span></span></p></li></ul></section><section class="row" aria-labelledby="g-houses"><h2 class="lbl" id="g-houses"><svg class="mk" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect class="o" x="0" y="0" width="8" height="8"/><rect class="o" x="11" y="0" width="8" height="8"/><rect class="o" x="22" y="0" width="8" height="8"/><rect class="o" x="0" y="11" width="8" height="8"/><rect class="on" x="11" y="11" width="8" height="8"/><rect class="o" x="22" y="11" width="8" height="8"/><rect class="o" x="0" y="22" width="8" height="8"/><rect class="o" x="11" y="22" width="8" height="8"/><rect class="o" x="22" y="22" width="8" height="8"/></svg><span>The houses</span></h2><ul class="grid g3"><li class="plate"><a class="pic" href="https://openfluids.github.io/" aria-label="openfluids"><picture><source type="image/avif" srcset="img/banner-openfluids-704.avif 704w, img/banner-openfluids-1408.avif 1408w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/banner-openfluids-1408.jpg" srcset="img/banner-openfluids-704.jpg 704w, img/banner-openfluids-1408.jpg 1408w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="1408" height="469" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">Open tools for fluid flows: state-of-the-art methods, ultra-modern low-memory code, for humans and agents.</p><p class="facts"><span><span>dynachaos v0.4.2</span><span><time datetime="2026-11-14">14 Nov</time></span></span></p></li><li class="plate"><a class="pic" href="https://boringquantsystems.github.io/" aria-label="BoringQuantSystems"><picture><source type="image/avif" srcset="img/banner-boringquantsystems-704.avif 704w, img/banner-boringquantsystems-1408.avif 1408w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/banner-boringquantsystems-1408.jpg" srcset="img/banner-boringquantsystems-704.jpg 704w, img/banner-boringquantsystems-1408.jpg 1408w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="1408" height="469" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">Boring on purpose. Deterministic infrastructure for non-deterministic systems.</p><p class="facts"><span><span>nanobook v0.19.3</span><span><time datetime="2026-10-30">30 Oct</time></span></span></p></li><li class="plate"><a class="pic" href="https://machine-made.github.io/type/" aria-label="type"><picture><source type="image/avif" srcset="img/type-352.avif 352w, img/type-704.avif 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)"><img src="img/type-704.jpg" srcset="img/type-352.jpg 352w, img/type-704.jpg 704w" sizes="(min-width: 1264px) 282px, (min-width: 1000px) 22vw, (min-width: 520px) 46vw, calc(100vw - 32px)" width="704" height="235" alt="" loading="lazy" decoding="async"></picture></a><p class="ds">Four typefaces, made by code.</p><p class="facts"><span><span>Warp v0.3.0</span><span><time datetime="2026-11-20">20 Nov</time></span></span></p></li></ul></section></main><footer class="wrap"><div class="fl"><ul><li><a href="https://machine-made.github.io/">machine-made</a></li><li><a href="https://openfluids.github.io/">openfluids</a></li><li><a href="https://boringquantsystems.github.io/">BoringQuantSystems</a></li><li><a href="https://machine-made.github.io/type/">type</a></li></ul></div></footer></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>machine-made</title><meta name="description" content="Scientific software, made right."><meta name="color-scheme" content="dark"><meta name="theme-color" content="#05070a">
+<link rel="canonical" href="https://machine-made.github.io/"><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/touch.png">
+<meta property="og:type" content="website"><meta property="og:title" content="machine-made"><meta property="og:description" content="Scientific software, made right."><meta property="og:url" content="https://machine-made.github.io/"><meta property="og:image" content="https://machine-made.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A black hole with a glowing disc of gas around it"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Weft;src:url(fonts/weft.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:Sans;src:url(fonts/sans.woff2);font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--bg:#05070a;--fg:#eaf3f6;--mid:#8fa1aa;--ln:#26343c;--ice:#bfe0ec;--red:#ff5238}
+*{box-sizing:border-box;min-width:0}html,body{background:var(--bg)}body{margin:0;color:var(--fg);font:16px/1.5 Sans,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}li{list-style:none}a{color:inherit;text-decoration:none}[hidden]{display:none!important}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.w{max-width:1480px;margin:auto;padding-inline:clamp(18px,3.4vw,52px)}
+header{position:absolute;inset:0 0 auto;z-index:5}header .w{display:flex;align-items:center;height:76px}.logo{white-space:nowrap;display:flex;align-items:center;gap:12px;margin-right:auto;min-height:44px;font-family:Weft;font-weight:400;font-size:17px}.logo svg{width:20px;flex:none;fill:var(--fg)}
+nav{display:flex;gap:28px;font-size:15px;color:var(--mid)}nav a{min-height:44px;display:flex;align-items:center}nav a:hover,nav a[aria-current]{color:var(--fg)}
+/* hero */
+#run{height:165svh;position:relative}#hero{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}#hero canvas{position:absolute;inset:0;width:100%;height:100%}
+#hero::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#05070a);pointer-events:none}
+#lead{position:absolute;inset:auto 0 0;pointer-events:none;z-index:2}#lead .w{padding-bottom:clamp(24px,5vh,56px)}#lead form,#lead a{pointer-events:auto}
+h1{font-weight:300;font-size:clamp(34px,4.3vw,66px);line-height:1.04;letter-spacing:-.03em;max-width:8.6em;text-wrap:balance}
+#lead p{color:var(--mid);max-width:25em;margin-top:18px;font-size:17px}
+#call{position:absolute;inset:0;pointer-events:none;font-size:14px;line-height:1.35}#call svg{position:absolute;inset:0;width:100%;height:100%}#call path{fill:none;stroke:#7f98a3;stroke-width:1}#call circle{fill:none;stroke:var(--fg)}#call .h path,#call .h circle{stroke:var(--red)}
+#call div{position:absolute;left:0;top:0;white-space:nowrap;color:var(--mid)}#call div{text-shadow:0 0 10px #05070a,0 0 4px #05070a}#call b{display:block;color:var(--fg);font-weight:600}#call .h b{color:var(--red)}
+#stop{position:absolute;z-index:3;right:clamp(18px,3.4vw,52px);bottom:clamp(24px,5vh,56px);width:44px;height:44px;border:0;padding:14px;background:#17232a;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}#stop:hover{background:#243640}#stop svg{display:block;fill:var(--fg)}#stop .b,#stop[aria-pressed=true] .a{display:none}#stop[aria-pressed=true] .b{display:block}.no #stop{display:none}
+/* cards */
+#soft{position:relative;padding-bottom:88px}.g{padding-top:84px}#soft .g:first-child{padding-top:40px}.g>h2{font-weight:300;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.02em;margin-bottom:26px}
+.c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.c.f{grid-template-columns:repeat(4,minmax(0,1fr))}
+.k{--cut:26px;position:relative;background:var(--ln);clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut));transition:background .2s}
+.k>div{position:relative;height:calc(100% - 2px);margin:1px;background:#05070a;clip-path:polygon(calc(var(--cut) - .4px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .4px));display:flex;flex-direction:column}
+.k:hover,.k:focus-within{background:#87a6b3}.k canvas.o{display:block;width:100%;aspect-ratio:16/11}.f .k canvas.o{aspect-ratio:1/1}
+.k .t{padding:12px 20px 18px;display:flex;flex-direction:column;flex:1}.k h3{font:500 19px/1.3 Weft,monospace}.f .k h3{font-size:17px}.k h3 a::after{content:"";position:absolute;inset:0}.k h3 a:focus-visible{outline:0}.k:focus-within{background:var(--fg)}
+.k p{color:#c4d2d8;margin-top:4px}.k .p{color:var(--mid);font-size:15px;margin-bottom:16px}
+.k .m{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mid);min-height:32px}.k .m a{position:relative;z-index:1;color:var(--fg);min-height:44px;margin-block:-6px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#566a74}
+.k canvas.n{position:absolute;right:16px;top:14px;opacity:.55;transition:opacity .2s}.k:hover canvas.n{opacity:1}
+/* demos */
+#demos{padding-top:120px;padding-bottom:88px}#demos h1{font-size:clamp(34px,3.6vw,54px)}#demos .in{color:var(--mid);max-width:38em;margin-top:12px;font-size:17px}
+.dm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,64px) clamp(20px,2vw,28px);margin-top:48px}.dm img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.dm h2{font-weight:500;font-size:21px;margin:18px 0 4px}.dm p{color:var(--mid);max-width:34em}.dm a.r{display:inline-flex;align-items:center;min-height:44px;font-family:Weft}.dm a:hover{text-decoration:underline;text-underline-offset:4px}
+.cr{margin-top:56px;font-size:14px;color:var(--mid);max-width:62em}
+footer{border-top:1px solid #172127}footer .w{display:flex;flex-wrap:wrap;gap:0 28px;padding-block:18px 34px;font-size:15px;color:var(--mid)}footer a{min-height:44px;display:flex;align-items:center}footer a:hover{color:var(--fg)}
+@media(max-width:1100px){.c,.c.f{grid-template-columns:repeat(2,minmax(0,1fr))}.f .k canvas.o{aspect-ratio:16/11}}
+@media(max-width:700px){#stop{bottom:auto;top:64px;right:12px}header .w{height:64px}nav{gap:16px;font-size:14px}nav .x,nav a:first-child{display:none}.k canvas.o,.f .k canvas.o{aspect-ratio:16/9}.logo{font-size:15px;gap:9px}#run{height:130svh}#lead p{font-size:16px;margin-top:12px}.dm{grid-template-columns:minmax(0,1fr)}.g{padding-top:60px}#call{font-size:13px}}
+@media(max-width:560px){.c,.c.f{grid-template-columns:minmax(0,1fr)}}
+.no #run{height:auto}.no #hero{position:relative;background:url(img/hero.jpg) 60% 50%/cover #05070a}.no #loom,.no #call{display:none}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#home"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M0 0h8v8H0zM11 0h8v8h-8zM22 0h8v8h-8zM0 11h8v8H0zM22 11h8v8h-8zM0 22h8v8H0zM11 22h8v8h-8zM22 22h8v8h-8z"/><path fill="#ff5238" d="M11 11h8v8h-8z"/></svg>machine-made</a><nav aria-label="Pages"><a href="#home">Software</a><a href="#demos">Demos</a><a class="x" href="https://machine-made.github.io/type/">Type</a><a href="https://github.com/machine-made">GitHub</a></nav></div></header>
+<main><div id="home"><div id="run"><section id="hero"><canvas id="loom" role="img" aria-label="A black hole with a glowing disc of gas around it"></canvas>
+<div id="call" aria-hidden="true"><svg></svg></div>
+<button id="stop" aria-label="Pause motion" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="a" d="M3 2h3.4v12H3zM9.6 2H13v12H9.6z"/><path class="b" d="M4 2l9 6-9 6z"/></svg></button>
+<div id="lead"><div class="w"><h1>Scientific software, made right.</h1><p>Rust solvers checked against their C and C++ originals, tools for agents, viewers and typefaces.</p></div></div></section></div>
+<div id="soft" class="w"></div></div>
+<div id="demos" class="w" hidden><h1>Demos</h1><p class="in">Four of our solvers at work on real data, inside the browser.</p><div class="dm">
+<figure><a href="https://fit-the-sky.vercel.app"><img src="img/sky.jpg" alt="Hubble photo of a deep field full of small galaxies"></a><figcaption><h2><a href="https://fit-the-sky.vercel.app">Fit the sky</a></h2><p>Measures the size, shape and light of each galaxy in a Hubble photo.</p><a class="r" href="https://github.com/machine-made/minuit2-rs">minuit2-rs</a></figcaption></figure>
+<figure><a href="https://teach-a-map.vercel.app"><img src="img/ships.jpg" alt="Satellite photo of green sea with ships picked out in red"></a><figcaption><h2><a href="https://teach-a-map.vercel.app">Teach a map</a></h2><p>Learns what open sea looks like from a few marks, then finds the ships.</p><a class="r" href="https://github.com/machine-made/libsvm-rs">libsvm-rs</a></figcaption></figure>
+<figure><a href="https://every-word-is-a-push.vercel.app"><img src="img/words.jpg" alt="Map of words arranged by field of science"></a><figcaption><h2><a href="https://every-word-is-a-push.vercel.app">Every word is a push</a></h2><p>Reads paper abstracts, then names the field of science of any text you type.</p><a class="r" href="https://github.com/machine-made/liblinear-rs">liblinear-rs</a></figcaption></figure>
+<figure><a href="https://live-racing-line.vercel.app"><img src="img/race.jpg" alt="Drawing of a red race car on a circuit, its planned line shown in blue"></a><figcaption><h2><a href="https://live-racing-line.vercel.app">Live racing line</a></h2><p>Plans the path of a race car around real circuits, many times a second.</p><a class="r" href="https://github.com/machine-made/osqp-rs">osqp-rs</a></figcaption></figure></div>
+<p class="cr">Sky photo: NASA, ESA, G. Illingworth, D. Magee, P. Oesch (UC Santa Cruz), R. Bouwens (Leiden) and the HUDF09 team. Sea: contains modified Copernicus Sentinel data. Abstracts: OpenAlex. Circuits: TUMFTM racetrack-database, © OpenStreetMap contributors.</p></div></main>
+<footer><div class="w"><a href="https://openfluids.github.io/">openfluids</a><a href="https://boringquantsystems.github.io/">BoringQuantSystems</a></div></footer>
+<script src="gl.js"></script><script src="models.js"></script><script src="bh.js"></script><script src="hero.js"></script><script src="site.js"></script><script src="page.js"></script></body></html>

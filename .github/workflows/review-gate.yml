@@ -1,7 +1,7 @@
 # Fails when cubic did not complete a review, or when CodeRabbit was off or errored.
 # Passes with a warning when CodeRabbit is only rate limited.
 # Passes with a warning when cubic's review quota is used up and CodeRabbit finished a
-# successful review of this commit (decision 0023). Any other CodeRabbit result then fails:
+# successful review of this commit. Any other CodeRabbit result then fails:
 # one bot must have reviewed the commit.
 # Reads check runs only. Check titles are matched as text: update them here
 # when a vendor renames one.

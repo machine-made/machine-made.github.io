@@ -7,7 +7,7 @@ let lo=5,hi=5.4;for(let i=0;i<45;i++){const m=(lo+hi)/2;B.path(m,2600,.02,null,4
 const K=b=>{let a=0,c=1/3;for(let i=0;i<200;i++){const m=(a+c)/2;1/(b*b)-m*m+2*m**3>0?a=m:c=m}const u0=(a+c)/2;let s=0;const n=200000;for(let i=0;i<n;i++){const x=(i+.5)/n,u=u0*(1-x*x);s+=2*Math.sqrt(u0)/Math.sqrt((u0+u)-2*(u0*u0+u0*u+u*u))}return 2*s/n};
 A(Math.max(...[5.2,5.25,5.5,6,8,12,20,30].map(b=>Math.abs(B.path(b,4000,.01,null,4)-K(b)))),1e-8,'bending angle');
 // 3 the table the page reads, against the path itself, over the disc. Limit: linear interpolation; 0.2 % of a radius is below one pixel
-let e=0;const r=(s=>()=>(s=Math.imul(s^s>>>15,2246822519)+1|0,((s^s>>>13)>>>0)/4294967296))(5);for(let i=0;i<4000;i++){const b=B.bOf(.12+.86*r()),n=100+Math.floor(r()*860);let u;B.path(b,n+1,.01,(j,v)=>{if(j==n)u=v},4);if(u>1/26&&u<1/6)e=Math.max(e,Math.abs(B.u(T,b,n*.01)/u-1))}A(e,2e-3,'disc radius read from the table');
+let e=0,seen=0;const r=(s=>()=>(s=Math.imul(s^s>>>15,2246822519)+1|0,((s^s>>>13)>>>0)/4294967296))(5);for(let i=0;i<4000;i++){const b=B.bOf(.12+.86*r()),n=100+Math.floor(r()*860);let u;B.path(b,n+1,.01,(j,v)=>{if(j==n)u=v},4);if(u>1/26&&u<1/6){seen++;e=Math.max(e,Math.abs(B.u(T,b,n*.01)/u-1))}}A(seen>500?e:Infinity,2e-3,`disc radius read from the table (${seen} points)`);
 // 3b every path that escapes has the angle at which it leaves, also next to the critical one; the angle falls as b grows
 let miss=0;for(let i=B.NB/2;i<B.NB;i++)if(!(T.E[i]>Math.PI)||(i>B.NB/2&&T.E[i]>=T.E[i-1]))miss++;A(miss,1,'escape angles that are missing or out of order');
 for(const i of[262,270,290])A(Math.abs(T.E[i]-K(B.bOf((i+.5)/B.NB))),1e-4,'escape angle next to the critical path'); // the shader needs 1e-3 rad, one pixel

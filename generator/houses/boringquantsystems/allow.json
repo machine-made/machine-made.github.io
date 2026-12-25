@@ -1,0 +1,42 @@
+{
+  "owner": "BoringQuantSystems",
+  "self": "BoringQuantSystems",
+  "line": "Boring on purpose. Deterministic infrastructure for non-deterministic systems.",
+  "theme": {
+    "ground": "#050507",
+    "surface": "#0e0e11",
+    "line": "#1f1f23",
+    "text": "#ecebe6",
+    "muted": "#8b8b90",
+    "accent": "#3ddc97",
+    "face": "warp"
+  },
+  "sites": [
+    [
+      "machine-made",
+      "https://machine-made.github.io/"
+    ],
+    [
+      "openfluids",
+      "https://openfluids.github.io/"
+    ],
+    [
+      "BoringQuantSystems",
+      "https://boringquantsystems.github.io/"
+    ],
+    [
+      "type",
+      "https://machine-made.github.io/type/"
+    ]
+  ],
+  "groups": [
+    [
+      "Engines",
+      [
+        "BoringQuantSystems/nanobook"
+      ]
+    ]
+  ],
+  "site_links": {},
+  "redirects": {}
+}

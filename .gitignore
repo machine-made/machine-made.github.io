@@ -1,1 +1,4 @@
+generator/shots/
+generator/docs/
+generator/houses/*/docs/
 __pycache__/

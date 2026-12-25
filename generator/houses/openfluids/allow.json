@@ -1,0 +1,73 @@
+{
+  "owner": "openfluids",
+  "self": "openfluids",
+  "line": "Open tools for fluid flows: state-of-the-art methods, ultra-modern low-memory code, for humans and agents.",
+  "theme": {
+    "ground": "#0d1116",
+    "surface": "#141a21",
+    "line": "#252c33",
+    "text": "#e6eef2",
+    "muted": "#8395a0",
+    "accent": "#5cc8d6",
+    "face": "heddle"
+  },
+  "sites": [
+    [
+      "machine-made",
+      "https://machine-made.github.io/"
+    ],
+    [
+      "openfluids",
+      "https://openfluids.github.io/"
+    ],
+    [
+      "BoringQuantSystems",
+      "https://boringquantsystems.github.io/"
+    ],
+    [
+      "type",
+      "https://machine-made.github.io/type/"
+    ]
+  ],
+  "groups": [
+    [
+      "Stability",
+      [
+        "openfluids/linstabpy",
+        "nekStab/nekStab"
+      ]
+    ],
+    [
+      "Analysis",
+      [
+        "openfluids/openmodalpy",
+        "openfluids/dynachaos",
+        "openfluids/fftkit",
+        "openfluids/dsgbr",
+        "openfluids/chaos-atlas"
+      ]
+    ],
+    [
+      "Solvers",
+      [
+        "openfluids/dolfinx-rans"
+      ]
+    ],
+    [
+      "Runs",
+      [
+        "openfluids/hpckit",
+        "openfluids/quadros"
+      ]
+    ]
+  ],
+  "site_links": {
+    "openfluids/linstabpy": "https://linstabpy.vercel.app/",
+    "openfluids/dynachaos": "https://openfluids.github.io/dynachaos/",
+    "openfluids/chaos-atlas": "https://openfluids.github.io/chaos-atlas/"
+  },
+  "redirects": {},
+  "site_labels": {
+    "openfluids/linstabpy": "docs"
+  }
+}

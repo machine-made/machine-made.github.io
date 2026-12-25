@@ -16,13 +16,14 @@ runs in the browser.
 | `docs/img/` | one picture per card and one of the opening, for a browser without WebGL |
 | `docs/chaos-atlas/`, `docs/dynachaos/` | forward two old addresses |
 | `tests/links.json` | every address the page may hold. A project goes in only when its repository is public |
+| `generator/` | the generator of the first design. Nothing uses it; the next change removes it |
 
 ## The black hole
 
 Light follows the exact paths around a black hole without spin (Schwarzschild). `bh.js` computes them once, as a
 table, when the page opens; the page then reads one path per pixel, after the method of
-[Bruneton, 2020](https://arxiv.org/abs/2010.08735). The disc has the heat profile of
-[Page and Thorne, 1974](https://doi.org/10.1086/152990), the colour of a glowing body, and the shift in colour and
+[Real-time High-Quality Rendering of Non-Rotating Black Holes](https://arxiv.org/abs/2010.08735). The disc has the
+heat profile of [Disk-Accretion onto a Black Hole](https://doi.org/10.1086/152990), the colour of a glowing body, and the shift in colour and
 brightness from its speed and from gravity.
 
 These parts are simplified: the hole has no spin, the disc is flat and thin, its temperature is chosen for the eye,
@@ -32,8 +33,8 @@ the pattern of the gas is painted, the delay of the light is left out, and the s
 
 ```
 mise run check       # links, files, fonts, words, physics, syntax
-mise run browser     # motion, pause, layout, no WebGL; needs the playwright package
-python3 -m http.server -d docs
+mise run browser     # motion, pause, layout, axe-core, no WebGL; needs the playwright package and AXE=path/to/axe.min.js
+python3 -m http.server -b 127.0.0.1 -d docs
 ```
 
 `tests/physics.js` compares the black hole with independent answers: the critical impact parameter, the bending of

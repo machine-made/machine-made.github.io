@@ -12,9 +12,9 @@ const BH={BC:Math.sqrt(27),NB:512,NP:768,PM:10.4,WM:7,
  u(T,b,p){const{NB,NP,PM}=BH,x=Math.min(NB-1.001,Math.max(0,BH.xOf(b)*NB-.5)),y=Math.min(NP-1.001,p/PM*(NP-1)),i=x|0,j=y|0,f=x-i,g=y-j,A=T.U;return(A[j*NB+i]*(1-f)+A[j*NB+i+1]*f)*(1-g)+(A[(j+1)*NB+i]*(1-f)+A[(j+1)*NB+i+1]*f)*g},
  /* angle a path has turned when it comes in to radius r (Gauss-Legendre) */
  start(b,r){const X=[.1488743389816312,.4333953941292472,.6794095682990244,.8650633666889845,.9739065285171717],W=[.2955242247147529,.2692667193099963,.2190863625159820,.1494513491505806,.0666713443086881];const uc=1/r;let s=0;for(let i=0;i<5;i++)for(const g of[-1,1]){const u=uc*(.5+.5*g*X[i]);s+=W[i]/Math.sqrt(1/(b*b)-u*u+2*u*u*u)}return s*uc/2},
- /* Heat leaving a thin disc, Page & Thorne 1974, zero spin, zero torque at r = 6. Scaled by 3 Mdot/8 pi */
+ /* Heat leaving a thin disc, doi.org/10.1086/152990, zero spin, zero torque at r = 6. Scaled by 3 Mdot/8 pi */
  flux(r){if(r<=6)return 0;const x=Math.sqrt(r),a=Math.sqrt(3),b=Math.sqrt(6);return(x-b+a/2*Math.log((x+a)*(b-a)/((x-a)*(b+a))))/((x*x-3)*x**5)},
- /* colour of a hot body, CIE 1931 (fits: Wyman, Sloan, Shirley 2013), linear sRGB, relative to Y at 6500 K */
+ /* colour of a hot body, CIE 1931 (fits: Simple Analytic Approximations to the CIE XYZ Color Matching Functions, JCGT 2013), linear sRGB, relative to Y at 6500 K */
  planck(T){const g=(l,m,a,b)=>Math.exp(-.5*((l-m)*(l<m?a:b))**2);let X=0,Y=0,Z=0;for(let l=380;l<=780;l+=5){const B=1e13/(l/100)**5/(Math.exp(1.438777e7/(l*T))-1);X+=B*(1.056*g(l,599.8,.0264,.0323)+.362*g(l,442,.0624,.0374)-.065*g(l,501.1,.049,.0382));Y+=B*(.821*g(l,568.8,.0213,.0247)+.286*g(l,530.9,.0613,.0322));Z+=B*(1.217*g(l,437,.0845,.0278)+.681*g(l,459,.0385,.0725))}return[3.2406*X-1.5372*Y-.4986*Z,-.9689*X+1.8758*Y+.0415*Z,.0557*X-.204*Y+1.057*Z]}
 };
 if(typeof module!='undefined')module.exports=BH;

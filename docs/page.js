@@ -10,8 +10,8 @@ function holes(c,n,at=-1){const x=c.getContext('2d'),W=n.length*6,H=12*4;if(c.wi
 function route(){const d=!!$('demos')&&location.hash=='#demos';if($('demos'))$('demos').hidden=!d;$('home').hidden=d;document.querySelectorAll('nav a[href^="#"]').forEach(a=>(a.hash=='#demos')==d?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 const R=(()=>{try{return makeRenderer()}catch(e){console.error(e);return null}})();
-if(!R){document.body.classList.add('no');for(const c of cards){const im=new Image;im.src='img/'+c.n+'.jpg';im.alt='';im.className='o';im.style.cssText='display:block;width:100%;aspect-ratio:16/11;object-fit:contain;mix-blend-mode:screen';c.o.replaceWith(im)}}
-else Promise.race([Promise.all([document.fonts.load('600 40px Weft'),document.fonts.load('700 90px Sans')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>start());
+const flat=()=>{document.body.classList.add('no');for(const c of cards){const im=new Image;im.src='img/'+c.n+'.jpg';im.alt='';im.className='o';im.style.cssText='display:block;width:100%;aspect-ratio:16/11;object-fit:contain;mix-blend-mode:screen';c.o.replaceWith(im)}};
+if(!R)flat();else Promise.race([Promise.all([document.fonts.load('600 40px Weft'),document.fonts.load('700 90px Sans')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(start).catch(e=>{console.error(e);flat()});
 function start(){
  const made={},cv=$('loom'),cx=cv.getContext('2d',{alpha:false});let hero_,key,C;let W=0,H=0,dpr=1,mx=0,my=0,ex=0,ey=0,q=1,last=performance.now(),dirty=1,fr=0,slow=0,rr=0,clock=0,lock=0,was=0,avg=.03;
  const size=()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W)return;dpr=Math.min(devicePixelRatio||1,2,Math.sqrt((hero_&&hero_.cap||3.2e6)/(W*H)),R.max/W,R.max/H)*q;const nw=Math.round(W*dpr),nh=Math.round(H*dpr);if(cv.width!=nw||cv.height!=nh){cv.width=nw;cv.height=nh;if(hero_&&C)hero()}for(const c of cards){const r=c.o.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(r.width&&c.r!=r.width){c.r=r.width;c.w=c.o.width=Math.round(r.width*d);c.h=c.o.height=Math.round(r.width*d*c.o.offsetHeight/c.o.offsetWidth);c.x=c.o.getContext('2d',{alpha:false});c.dirty=1}}};
@@ -36,7 +36,7 @@ function start(){
   if(!still){c.a+=dt*(c.on?1.1:.22);if(c.s>-5){c.s+=dt*2.6;if(c.s>2)c.s=-9}}
   const flat=SITE.flat.includes(c.n),yaw=flat?(SITE.turn&&SITE.turn[c.n]||.22)+.36*Math.sin(c.a*.8):c.a,pit=SITE.pit[c.n]??.24,D=5.4;
   const it=[{m:c.m}];if(!still)c.go.forEach((p,i)=>{const u=((clock*.22+i*.37)%1.25);if(u<1){const j=u*(p.length-1),a=p[j|0],b=p[Math.min(p.length-1,(j|0)+1)],q=add(a,sub(b,a),j%1);it.push({m:bead,M:new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,...q,1]),gain:Math.min(1,8*u,8*(1-u))*1.6})}});R.draw(it,{eye:[D*Math.sin(yaw)*Math.cos(pit),D*Math.sin(pit),D*Math.cos(yaw)*Math.cos(pit)],at:[0,0,0],fov:.58,dist:D},c.x,c.w,c.h,{gain:c.on?1.35:1,scan:c.s,sd:fr%89,pt:.42,t:still?0:clock+c.n.length})}
- function frame(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;fr++;if(!still)clock+=dt;
+ function frame(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;if(!still){fr++;clock+=dt}
   if(!$('home').hidden){ex+=(mx-ex)*Math.min(1,dt*4);ey+=(my-ey)*Math.min(1,dt*4);
    if($('run').getBoundingClientRect().bottom>0&&W){if(!still||dirty){if(!still)hero_.step(dt);hero();dirty=0}
     /* drop resolution once or twice on slow devices */

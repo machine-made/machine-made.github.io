@@ -22,4 +22,6 @@ const at=html.indexOf('<div id="demos"');A(!/vercel\.app/.test(at<0?html:html.sl
 /* every font ships its licence */
 A(fs.readdirSync(path.join(D,'fonts')).filter(f=>/OFL\.txt$/.test(f)).length==fs.readdirSync(path.join(D,'fonts')).filter(f=>/woff2$/.test(f)).length,'a font has no licence file');
 for(const[p,u]of Object.entries(L.redirects||{}))A(rd(p+'/index.html').includes(`content="0; url=${u}"`),`/${p}/ must forward to ${u}`);
+/* MM_DENY_FILE: names kept outside this repository, one per line, that no file may hold */
+if(process.env.MM_DENY_FILE)for(const w of fs.readFileSync(process.env.MM_DENY_FILE,'utf8').split('\n').map(w=>w.trim()).filter(w=>w&&w[0]!='#')){const k=w.toLowerCase();for(const f of walk(D)){const n=path.relative(D,f);A(!n.toLowerCase().includes(k)&&!(text.includes(f)&&fs.readFileSync(f,'utf8').toLowerCase().includes(k)),`${n}: holds a name from the deny file`)}}
 if(bad)process.exit(1);console.log('PASS',projects.length,'projects,',text.length,'text files, every link known, every file present');

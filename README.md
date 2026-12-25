@@ -1,7 +1,6 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-`machine-made.github.io` is the machine-made website, live at https://machine-made.github.io/. Scientific software,
-made right.
+`machine-made.github.io` is the machine-made website, live at https://machine-made.github.io/.
 
 The page is plain HTML and JavaScript in `docs/`, with no build step and no library. It opens on a black hole that
 runs in the browser.

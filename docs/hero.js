@@ -6,7 +6,7 @@ HEROES.blackhole=R=>{
  const RI=6,RO=21,TP=5400,SPEED=17; /* inner and outer edge of the disc, peak temperature (K), time: units of M per second */
  const tex=(w,h,IF,F,TY,d,wrap,f)=>{const x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);gl.texImage2D(gl.TEXTURE_2D,0,IF,w,h,0,F,TY,d);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,f||gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,wrap],[gl.TEXTURE_WRAP_T,wrap]])gl.texParameteri(gl.TEXTURE_2D,a,b);return x};
  const fl=(w,h,d)=>tex(w,h,lin?gl.R32F:gl.R16F,gl.RED,gl.FLOAT,d,gl.CLAMP_TO_EDGE);
- const tU=fl(BH.NB,BH.NP,T.U),E=T.E.map(e=>e<0?0:e);for(let i=0;i<BH.NB;i++)if(!E[i])E[i]=E[BH.NB/2];
+ const tU=fl(BH.NB,BH.NP,T.U),/* a path that falls in never reaches the sky, so the shader never reads its angle */E=T.E.map(e=>e<0?T.E[BH.NB/2]:e);
  const tE=fl(BH.NB,1,E),tC=fl(BH.NB,1,new Float32Array(BH.NB)),phiC=new Float32Array(BH.NB);
  /* temperature by radius, colour by temperature */
  const NT=512,te=new Float32Array(NT),fm=BH.flux(9.551);for(let i=0;i<NT;i++)te[i]=(BH.flux(RI+(RO+1-RI)*i/(NT-1))/fm)**.25;const tT=fl(NT,1,te);
@@ -34,7 +34,7 @@ vec3 ray(vec2 q){vec3 d=normalize(X*q.x+Y*q.y-Z);float D=length(eye);vec3 C=eye/
  for(int i=0;i<3;i++){float dl=d0+float(i)*PI,ph=dl+pc,uu=textureLod(tU,vec2(x,(ph/${BH.PM}*${BH.NP-1}.+.5)/${BH.NP}.),0.).r,r=1./max(uu,.001);vec2 P=(C.xz*cos(dl)+e.xz*sin(dl))*r;QP[i]=P;QX[i]=dFdx(P);QY[i]=dFdy(P);QR[i]=vec3(r,uu,max(fwidth(r),1e-4));}
  float dl=textureLod(tE,vec2(max(x,.501),.5),0.).r-pc;vec3 v=C*cos(dl)+e*sin(dl),vx=dFdx(v),vy=dFdy(v);
  for(int i=0;i<3;i++){float r=QR[i].x,uu=QR[i].y,wr=QR[i].z;vec2 P=QP[i],Px=QX[i],Py=QY[i];
-  float cov=smoothstep(RI-wr,RI+wr,r)*(1.-smoothstep(RO*.56,RO,r))*(1.-smoothstep(1.5,7.,wr));if(uu<.04||cov<=0.)continue;
+  float cov=smoothstep(RI-wr,RI+wr,r)*(1.-smoothstep(RO*.56,RO,r))*(1.-smoothstep(1.5,7.,wr));if(uu<.04||cov<=0.||r<=3.)continue; /* no circular orbit at r = 3 or less */
   float om=pow(r,-1.5),g=sqrt(1.-3./r)/(ct*(1.-om*Ly)),an=atan(P.y,P.x);
   /* gas pattern: carried round by the true orbital speed; two copies fade in turn, so it never winds up */
   vec2 gx=vec2((P.x*Px.y-P.y*Px.x)/(r*r),dot(P,Px)/r),gy=vec2((P.x*Py.y-P.y*Py.x)/(r*r),dot(P,Py)/r);float n=0.,m=0.;

@@ -9,7 +9,7 @@
 h1,h2,h3,p,ul,figure{margin:0;padding:0}li{list-style:none}a{color:inherit;text-decoration:none}[hidden]{display:none!important}button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 .w{max-width:1480px;margin:auto;padding-inline:clamp(18px,3.4vw,52px)}
-header{position:absolute;inset:0 0 auto;z-index:5}header .w{display:flex;align-items:center;height:76px}.logo{white-space:nowrap;display:flex;align-items:center;gap:12px;margin-right:auto;min-height:44px;font-family:Weft;font-weight:400;font-size:17px}.logo svg{width:20px;flex:none;fill:var(--fg)}
+header{position:absolute;inset:0 0 auto;z-index:5}header .w{display:flex;align-items:center;height:76px}.logo{flex:none;white-space:nowrap;display:flex;align-items:center;gap:12px;margin-right:auto;min-height:44px;font-family:Weft;font-weight:400;font-size:17px}.logo svg{width:20px;flex:none;fill:var(--fg)}
 nav{display:flex;gap:28px;font-size:15px;color:var(--mid)}nav a{min-height:44px;display:flex;align-items:center}nav a:hover,nav a[aria-current]{color:var(--fg)}
 /* hero */
 #run{height:165svh;position:relative}#hero{position:sticky;top:0;height:100svh;min-height:320px;overflow:hidden}#hero canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -37,12 +37,13 @@ h1{font-weight:300;font-size:clamp(34px,4.3vw,66px);line-height:1.04;letter-spac
 footer{border-top:1px solid #172127}footer .w{display:flex;flex-wrap:wrap;gap:0 28px;padding-block:18px 34px;font-size:15px;color:var(--mid)}footer a{min-height:44px;display:flex;align-items:center}footer a:hover{color:var(--fg)}
 @media(max-width:1100px){.c,.c.f{grid-template-columns:repeat(2,minmax(0,1fr))}.f .k .o{aspect-ratio:16/11}}
 @media(max-width:700px){#stop{bottom:auto;top:64px;right:12px}header .w{height:64px}nav{gap:16px;font-size:14px}nav .x,nav a:first-child{display:none}.k .o,.f .k .o{aspect-ratio:16/9}.logo{font-size:15px;gap:9px}#run{height:130svh}#lead p{font-size:16px;margin-top:12px}.dm{grid-template-columns:minmax(0,1fr)}.g{padding-top:60px}#call{font-size:13px}}
+@media(max-width:430px){nav a:last-child{display:none}nav{gap:12px}.logo{font-size:14px}}
 /* a phone held sideways has no room for the labels */
 @media(max-height:559px){#call{display:none}}
 @media(max-width:560px){.c,.c.f{grid-template-columns:minmax(0,1fr)}}
 .no #run{height:auto}.no #hero{position:relative;background:url(img/hero.jpg) 60% 50%/cover #05070a}.no #loom,.no #call{display:none}
 </style><noscript><style>#run{height:auto}#hero{position:relative;background:url(img/hero.jpg) 60% 50%/cover #05070a}#loom,#call,#stop{display:none}</style></noscript></head><body>
-<header><div class="w"><a class="logo" href="#home"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M0 0h8v8H0zM11 0h8v8h-8zM22 0h8v8h-8zM0 11h8v8H0zM22 11h8v8h-8zM0 22h8v8H0zM11 22h8v8h-8zM22 22h8v8h-8z"/><path fill="#ff5238" d="M11 11h8v8h-8z"/></svg>machine-made</a><nav aria-label="Pages"><a href="#home">Software</a><a href="#demos">Demos</a><a class="x" href="https://machine-made.github.io/type/">Type</a><a href="https://github.com/machine-made">GitHub</a></nav></div></header>
+<header><div class="w"><a class="logo" href="#home"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M0 0h8v8H0zM11 0h8v8h-8zM22 0h8v8h-8zM0 11h8v8H0zM22 11h8v8h-8zM0 22h8v8H0zM11 22h8v8h-8zM22 22h8v8h-8z"/><path fill="#ff5238" d="M11 11h8v8h-8z"/></svg>machine-made</a><nav aria-label="Pages"><a href="#home">Software</a><a href="#demos">Demos</a><a href="patterns/">Patterns</a><a class="x" href="https://machine-made.github.io/type/">Type</a><a href="https://github.com/machine-made">GitHub</a></nav></div></header>
 <main><div id="home"><div id="run"><section id="hero"><canvas id="loom" role="img" aria-label="A black hole with a glowing disc of gas around it"></canvas>
 <div id="call" aria-hidden="true"><svg></svg></div>
 <button id="stop" aria-label="Pause motion" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="a" d="M3 2h3.4v12H3zM9.6 2H13v12H9.6z"/><path class="b" d="M4 2l9 6-9 6z"/></svg></button>

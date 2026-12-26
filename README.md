@@ -14,6 +14,7 @@ runs in the browser.
 | `docs/models.js` | the 3D object on each card |
 | `docs/gl.js`, `docs/page.js` | the renderer (WebGL2) and the page logic |
 | `docs/img/` | one picture per card and one of the opening, for a browser without WebGL |
+| `docs/patterns/` | the blog Algebraic Patterns: a front page and one folder per post |
 | `docs/chaos-atlas/`, `docs/dynachaos/` | forward two old addresses |
 | `tests/links.json` | every address the page may hold. A project goes in only when its repository is public |
 | `generator/` | the generator of the first design. Nothing uses it; the next change removes it |

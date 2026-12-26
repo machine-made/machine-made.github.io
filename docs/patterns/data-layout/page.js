@@ -6,9 +6,10 @@ const LANG = [['C', 0, time('C (GCC)'), 'C'], ['C++', 0, time('C++ (GCC)')], ['F
 const LO = 30, HI = 65, x = (v) => 100 * (v - LO) / (HI - LO), ticks = [30, 40, 50, 60];
 const grid = ticks.map((t) => `<s style="left:${x(t)}%"></s>`).join(''), cell = (v) => v ? `<b>${f1(v)}</b>` : '<b class="z">–</b>';
 $('dots').innerHTML = '<div class="dot hd"><span></span><span></span><b>checks on</b><b>checks off</b><b>new layout</b></div>' + LANG.map(([n, on, off, key]) => {
-  const now = key ? SHAPES[key].generated[1] : 0, old = [on, off].filter(Boolean), all = [...old, now].filter(Boolean);
+  const now = key ? SHAPES[key].generated[1] : 0, old = [on, off].filter(Boolean);
+  const tip = `${n}: ${[on && `${f1(on)} ms with checks`, off && `${f1(off)} ms ${on ? 'without' : 'with no'} checks`].filter(Boolean).join(', ')} (24 December)${now ? `, ${f1(now)} ms with the new layout (25 December)` : ''}`;
   const line = (a, b, c) => b > a ? `<u class="${c}" style="left:${x(a)}%;width:${x(b) - x(a)}%"></u>` : '';
-  return `<div class="dot"><span>${n}</span><span class="pl" title="${n}: ${all.map(f1).join(', ')} ms">${grid}${now ? line(now, Math.min(...old), 'r') : ''}${line(Math.min(...old), Math.max(...old), '')}${on ? `<i class="d on" style="left:${x(on)}%;background:var(--bg)"></i>` : ''}${off ? `<i class="d off" style="left:${x(off)}%"></i>` : ''}${now ? `<i class="d new" style="left:${x(now)}%"></i>` : ''}</span>${cell(on)}${cell(off)}${cell(now)}</div>`;
+  return `<div class="dot"><span>${n}</span><span class="pl" title="${tip}">${grid}${now ? line(now, Math.min(...old), 'r') : ''}${line(Math.min(...old), Math.max(...old), '')}${on ? `<i class="d on" style="left:${x(on)}%;background:var(--bg)"></i>` : ''}${off ? `<i class="d off" style="left:${x(off)}%"></i>` : ''}${now ? `<i class="d new" style="left:${x(now)}%"></i>` : ''}</span>${cell(on)}${cell(off)}${cell(now)}</div>`;
 }).join('') + `<div class="dot" style="border:0;height:26px"><span></span><span class="ax">${ticks.map((t) => `<span style="left:${x(t)}%">${t}${t === 30 ? ' ms' : ''}</span>`).join('')}</span></div>`;
 /* bytes of one entry */
 const field = (from, bytes, y, fill, ink, name) => `<rect x="${from * 40}" y="${y}" width="${bytes * 40 - 3}" height="34" fill="${fill}"/><path d="${Array.from({ length: bytes - 1 }, (_, i) => `M${(from + i + 1) * 40 - 1.5} ${y + 28}v6`).join('')}" stroke="#05070a" stroke-width="2"/><text x="${from * 40 + 10}" y="${y + 21}" font-size="15" font-family="Sans,sans-serif" fill="${ink}">${name}</text>`;

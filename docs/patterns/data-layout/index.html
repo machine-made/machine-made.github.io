@@ -13,7 +13,7 @@
 
 <section><h2>Rust and Blood with every check on can run faster than plain C</h2>
 <figure><div class="key"><span><i class="d on"></i>index checks on</span><span><i class="d off"></i>no index checks</span><span><i class="d new"></i>new layout</span></div>
-<div id="dots"></div><figcaption>Milliseconds for one training run, median. Further left is faster. The axis starts at 30 ms. C and C++ have no index checks to switch on. Go, Goose and Blood were timed only with checks. We wrote the new layout only in C, Rust and Blood. Rust and Blood keep their checks on in it.</figcaption></figure>
+<div id="dots"></div><figcaption>Milliseconds for one training run, median. Further left is faster. The axis starts at 30 ms. C and C++ have no index checks to switch on. Go, Goose and Blood were timed only with checks. We wrote the new layout only in C, Rust and Blood. Rust and Blood keep their checks on in it. We timed the blue dots and rings on 24 December and the red dots on 25 December. Plain C took 42.7 ms on the first day and 42.9 ms on the second.</figcaption></figure>
 <p>Two readings matter. The filled blue dots sit close together: once the checks are off, choosing C, C++, Fortran, Rust or Odin makes no practical difference here. The red dots sit to the left of all of them, and close to each other: the layout gives the gain, whichever of the three languages carries it.</p></section>
 
 <section><h2>What the program does</h2>

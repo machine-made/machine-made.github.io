@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05070a">
+  <meta name="description" content="What can we know about what we cannot see? Find a hidden moon from the ripples it leaves in the rings of Saturn.">
+  <title>Project Saturno · The physics of unseen worlds</title>
+  <link rel="canonical" href="https://machine-made.github.io/saturno/">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="saturno.css">
+  <script defer src="rings.js"></script>
+  <script defer src="wake.js"></script>
+  <script defer src="motion.js"></script>
+</head>
+<body>
+<div class="saturno" id="top">
+  <header class="wrap">
+    <a href="#top" class="wordmark">
+      <svg width="20" height="20" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true">
+        <path d="M0 0h8v8H0zM11 0h8v8h-8zM22 0h8v8h-8zM0 11h8v8H0zM22 11h8v8h-8zM0 22h8v8H0zM11 22h8v8h-8zM22 22h8v8h-8z"/>
+        <circle fill="#ff5238" cx="15" cy="15" r="4.6"/>
+      </svg>
+      Project Saturno
+    </a>
+    <nav aria-label="Sections">
+      <a href="#questions">Three questions</a>
+      <a class="parent" href="https://machine-made.github.io/">machine-made</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-label="The physics of unseen worlds">
+      <div class="field">
+        <picture>
+          <source media="(max-width:760px)" srcset="saturn-small.webp" width="900" height="900">
+          <img src="saturn.webp" width="1800" height="1080" fetchpriority="high" alt="Saturn and its rings. A thin red line marks a narrow gap near their outer edge.">
+        </picture>
+        <canvas aria-hidden="true"></canvas>
+        <input type="range" id="mark" min="0" max="1000" value="380" aria-label="Where the moon is" hidden>
+        <div id="distance" aria-hidden="true"></div>
+      </div>
+      <div class="intro">
+        <h1>The physics of<br>unseen worlds.</h1>
+        <p>What can we know about what we cannot see?</p>
+        <button class="enter" id="start" aria-controls="story" hidden>
+          Find the moon
+          <svg viewBox="0 0 33 18" width="33" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="m24 1 8 8-8 8M32 9H2"/>
+          </svg>
+        </button>
+      </div>
+      <div id="story" hidden>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="scene-title" tabindex="-1"></h2>
+          <div id="narrative"></div>
+        </div>
+        <div class="stepper">
+          <button id="answer"></button>
+          <button id="close">Exit</button>
+        </div>
+      </div>
+      <button type="button" id="motion" aria-label="Pause motion" hidden>
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path class="pause" d="M3 2h3.5v12H3.5zM9.5 2h3.5v12H9.5z"/>
+          <path class="play" d="M3 1.5 14 8 3 14.5Z"/>
+        </svg>
+      </button>
+    </section>
+    <section class="wrap" id="questions" aria-label="Three research questions">
+      <ol>
+        <li>What does a distant world reveal about itself?</li>
+        <li>When would two different worlds look the same to us?</li>
+        <li>What would we have to see to tell them apart?</li>
+      </ol>
+      <p>Project Saturno is a research programme at <a href="https://machine-made.github.io/">machine-made</a>. It investigates what we can learn about distant worlds, and where that knowledge ends. The work is at an early stage.</p>
+      <details>
+        <summary>About the illustration</summary>
+        <p>The rings are drawn from a <a href="https://pds-rings.seti.org/cassini/uvis/">measurement by the Cassini spacecraft</a>. On 18 August 2008 it watched the star Beta Centauri pass behind them and recorded how much light came through, every 10 km.</p>
+        <p>The ripples are calculated from the gravity of Saturn and of <a href="https://science.nasa.gov/saturn/moons/daphnis/">Daphnis</a>, with the mass estimated by <a href="https://doi.org/10.1088/0004-6256/138/1/272">Weiss, Porco and Tiscareno</a>. Collisions between ring particles are left out. The colours, the lines on the planet and the moving grains are illustrative, and the gap is compressed along its length.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Project Saturno</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</div>
+</body>
+</html>

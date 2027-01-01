@@ -41,6 +41,7 @@
 ## Sites
 
 - [Project Talos](https://machine-made.github.io/talos/): the physics of living fluids
+- [Project Gaia](https://machine-made.github.io/gaia/): the physics of the living Earth
 - [openfluids](https://openfluids.github.io/)
 - [BoringQuantSystems](https://boringquantsystems.github.io/)
 - [type](https://machine-made.github.io/type/)

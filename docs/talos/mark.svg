@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
+  <title>Project Talos, a machine-made spin-off</title>
+  <style>path{fill:#05070a}@media(prefers-color-scheme:dark){path{fill:#eaf3f6}}</style>
+  <path d="M0 0h8v8H0zM11 0h8v8h-8zM22 0h8v8h-8zM0 11h8v8H0zM22 11h8v8h-8zM0 22h8v8H0zM11 22h8v8h-8zM22 22h8v8h-8z"/>
+  <circle fill="#ff5238" cx="15" cy="15" r="4.6"/>
+</svg>

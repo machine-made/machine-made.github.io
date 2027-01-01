@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The data layout mattered more than the language</title><meta name="description" content="One solver in nine languages, identical to the last bit. What the language costs, what the index checks cost, and what a better data layout saves."><meta name="color-scheme" content="dark"><meta name="theme-color" content="#05070a">
+<link rel="canonical" href="https://machine-made.github.io/patterns/data-layout/"><link rel="icon" href="../../mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../img/touch.png">
+<meta property="og:type" content="article"><meta property="og:title" content="The data layout mattered more than the language"><meta property="og:description" content="One solver in nine languages, identical to the last bit. What the language costs, what the index checks cost, and what a better data layout saves."><meta property="og:url" content="https://machine-made.github.io/patterns/data-layout/"><meta property="og:image" content="https://machine-made.github.io/patterns/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A field of blue dots of many sizes, with red dots where a small formula gives zero"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../patterns.css"></head><body>
+<header><div class="w"><a href="../../"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M0 0h8v8H0zM11 0h8v8h-8zM22 0h8v8h-8zM0 11h8v8H0zM22 11h8v8h-8zM0 22h8v8H0zM11 22h8v8h-8zM22 22h8v8h-8z"/><path fill="#ff5238" d="M11 11h8v8h-8z"/></svg>machine-made</a><nav aria-label="Pages"><a class="x" href="../../#home">Software</a><a href="../">Patterns</a></nav></div></header>
+<div class="w"><main><h1>The data layout mattered more than the language</h1>
+<p class="by1">Jac, machine-made. 26 December 2026</p>
+<p class="lead">We wrote one numerical solver in nine languages and timed them on one computer. Every version returns the same 20,000 numbers, equal to the last bit, so only the time differs. Then we kept the arithmetic and changed how the data sits in memory.</p>
+<div class="scroll"><table id="sum"><thead><tr><th>What we changed</th><th>Effect on the running time</th><th>Why</th></tr></thead><tbody>
+<tr><th>The language, without index checks</th><td>0 to 3% more than C, Mojo 8%</td><td>The same loop costs about the same, whichever compiler translates it.</td></tr>
+<tr><th>Index checks on</th><td>15 to 35% more</td><td>Every table access is first compared with the table's length.</td></tr>
+<tr><th>A tighter data layout</th><td>19 to 24% less in C, 30 to 35% in Rust, 32% in Blood</td><td>The processor fetches less from memory. In Rust and Blood the checks also become unnecessary, so the compiler removes them.</td></tr></tbody></table></div>
+
+<section><h2>Rust and Blood with every check on can run faster than plain C</h2>
+<figure><div class="key"><span><i class="d on"></i>index checks on</span><span><i class="d off"></i>no index checks</span><span><i class="d new"></i>new layout</span></div>
+<div id="dots"></div><figcaption>Milliseconds for one training run, median. Further left is faster. The axis starts at 30 ms. C and C++ have no index checks to switch on. Go, Goose and Blood were timed only with checks. We wrote the new layout only in C, Rust and Blood. Rust and Blood keep their checks on in it. We timed the blue dots and rings on 24 December and the red dots on 25 December. Plain C took 42.7 ms on the first day and 42.9 ms on the second.</figcaption></figure>
+<p>Two readings matter. The filled blue dots sit close together: once the checks are off, choosing C, C++, Fortran, Rust or Odin makes no practical difference here. The red dots sit to the left of all of them, and close to each other: the layout gives the gain, whichever of the three languages carries it.</p></section>
+
+<section><h2>What the program does</h2>
+<p>It trains a linear classifier with the method of LIBLINEAR, a widely used library. The input is a table of 20,000 rows and 20,000 columns in which almost every entry is zero. So each row stores only its 60 non-zero entries: a value and the number of the column it belongs to. The solver visits the rows in random order again and again, 52 passes here, and corrects its answer a little each time.</p>
+<p>Almost all the time goes into this line and its twin, which writes the correction back:</p>
+<figure><pre>for each entry k of the row:
+  sum += weight[column[k]] * value[k]</pre></figure>
+<p>The multiplication is cheap. The cost is in the brackets: fetch a column number, use it to jump to some place in the table of weights, and fetch the weight from there.</p></section>
+
+<section><h2>Why index checks cost time</h2>
+<p>A column number that is too large would read memory that belongs to something else. C lets that happen. Rust, Go, Blood and others compare every index first and stop the program if it is out of range. Below is the loop as the processor runs it.</p>
+<div class="asm">
+<div><h3>C</h3><pre>mov    edx, [rsi+rax*4]
+vmovsd xmm1, [r15+rdx*8]
+vmulsd xmm1, xmm1, [rdi+rax*8]
+add    rax, 1
+vaddsd xmm0, xmm0, xmm1
+cmp    rcx, rax
+jne    <i>next entry</i></pre><p>7 instructions per entry. The last two only ask whether the row is finished.</p></div>
+<div><h3>Rust</h3><pre>mov    r8d, [r14+r11*4]
+<b>cmp    [rsp+0x18], r8</b>
+<b>jbe    out of range</b>
+vmovsd xmm9, [rbp+r11*8]
+vmulsd xmm9, xmm9, [r13+r8*8]
+vaddsd xmm10, xmm10, xmm9
+inc    r11
+cmp    rsi, r11
+jne    <i>next entry</i></pre><p>9 instructions per entry. The two in red are the index check.</p></div>
+<div><h3>Rust, new layout</h3><pre>movzx  r8d, [r14+r15*2-14]
+vmovsd xmm6, [rbx+r15*8-56]
+vmulsd xmm6, xmm6, [rbp+r8*8]
+vaddsd xmm6, xmm7, xmm6
+<i>… 7 more entries …</i>
+add    r15, 8
+cmp    r11, r15
+jne    <i>next 8 entries</i></pre><p>35 instructions for 8 entries, so 4.4 each. No check is left, and the compiler now handles eight entries per turn.</p></div></div></section>
+
+<section><h2>What the new layout changes, and what each change brings</h2>
+<p>The new layout is five small changes. The first two shorten the inner loop, the next two shorten the wait for memory. We put a switch on each one and timed every combination, in C and in Rust. All 40 programs return the same bits. Switch them on and off to see the measured time.</p>
+
+<figure id="fsw"><div class="sw" id="sw"></div><div id="swout" style="margin-top:16px"></div><figcaption id="swcap"></figcaption></figure>
+<p>The processor also counts what it does. The table adds one change after another in Rust. Change 2 removes 41% of the instructions but only 8% of the time. Change 3 removes almost no instructions, yet it saves the most time, and the number of cache misses drops with it. A cache miss means that the processor has to fetch from slower memory. This suggests that the solver spends much of its time waiting, not calculating.</p>
+<div class="scroll"><table id="steps"></table></div>
+<p class="sm">The gain of a change depends on what is already in place, so the percentages below do not add up. On an older Intel server change 3 also helps most, but all changes together save only 22%.</p>
+
+<div class="ch"><div><h3>1. Column numbers in 2 bytes instead of 4</h3><p>There are 20,000 columns. A 2-byte number counts to 65,535, so the 4-byte number wastes half its space. An entry shrinks from 12 bytes to 10, and one pass over the table reads 12.0 MB instead of 14.4 MB.</p><p><b>Measured:</b> 6% less time on its own.</p><p class="sm">Limit: at most 65,536 columns. For larger tables we store the distance to the previous column instead, which is also small.</p></div>
+<div><svg class="by" viewBox="0 0 480 132" role="img" aria-label="One entry before: 8 bytes of value and 4 bytes of column. After: 8 bytes of value and 2 bytes of column."><g font-family="Sans,sans-serif" font-size="14" fill="#9aabb3"><text x="0" y="14">before, 12 bytes per entry</text><text x="0" y="84">after, 10 bytes per entry</text></g><g id="b1"></g></svg></div></div>
+
+<div class="ch"><div><h3>2. A table that no 2-byte number can miss</h3><p>We make the weight table exactly 65,536 places long, though only 20,000 are used. Now a 2-byte column number cannot point outside it. The compiler sees that from the types alone, and it drops the check. The code has no unsafe block, and the guarantee is stronger than a check: the error cannot be written.</p><p><b>Measured:</b> 8% less time on top of change 1, and 12% when changes 3 and 4 are also in place.</p><p class="sm">Cost: 364 KB of unused memory, never touched in the loop. C has no check to remove, so this change is only for Rust and Blood.</p></div>
+<div><p class="lab">before</p><pre>fn dot(w: &amp;[f64], col: &amp;[u32], …)
+w[col[k] as usize]   <i>// checked</i></pre><p class="lab">after</p><pre>fn dot(w: &amp;[f64; 65536], col: &amp;[u16], …)
+w[col[k] as usize]   <i>// inside</i></pre></div></div>
+
+<div class="ch"><div><h3>3. One record per row instead of five lists</h3><p>The solver needs five facts about a row: where it starts, where it ends, its yes-or-no label, its squared length and the correction made so far. The plain version keeps a shuffled list of row numbers and looks each fact up in a separate list, at a random place. The new version shuffles the records themselves and then reads them from front to back, which is the order the processor's memory system predicts best.</p><p><b>Measured:</b> 17% less time on its own, and 16% on top of changes 1 and 2.</p><p class="sm">Cost: the shuffle moves 32 bytes per row instead of 8.</p></div>
+<div><p class="lab">before</p><pre>i = order[s]
+start[i], start[i+1]
+label[i], length[i], alpha[i]</pre><p class="lab">after</p><pre>struct Row {
+  start, end, label, length, alpha
+}
+rows[s]</pre></div></div>
+
+<div class="ch"><div><h3>4. Touch the next row early</h3><p>Because the rows come in random order, the processor cannot guess where the next one begins, and it waits when it gets there. The new version reads the first column number of the next row while it still works on the current one, so that the data is on its way.</p><p><b>Measured:</b> 15% less time on its own, but only 4% once changes 1 to 3 are in place. Changes 3 and 4 shorten the same wait.</p></div>
+<div><pre>touch( column[ rows[s+1].start ] )
+<i>// then work on rows[s]</i></pre></div></div>
+
+<div class="ch"><div><h3>5. A shorter division in the shuffle</h3><p>The shuffle divides once per row to pick a random partner. With fewer than four billion rows a 32-bit division gives the same remainder as a 64-bit one.</p><p><b>Measured:</b> nothing we can tell from the noise once the other changes are in. It does no harm, so it stayed.</p></div>
+<div><pre><i>// in 32 bits, not 64</i>
+j = i + random() % (count - i)</pre></div></div></section>
+
+<section><h2>Does it hold on other data?</h2><p>Yes, on all four tables we tried, but the size of the gain depends on the shape of the table. Milliseconds before and after, with checks on in Rust and Blood:</p>
+<div class="scroll"><table id="shapes"></table></div>
+<p class="sm">In the third table the columns of every row have no gaps, so the new version skips the column numbers completely. In the fourth, one entry is missing from the same table and that shortcut is lost.</p></section>
+
+<section><h2>Measure it on your own machine</h2>
+<p>This runs the C solver in your browser: first as it was, then with one more change each time. The table is made up, with the same size as ours. Your browser compiles the code in its own way, so expect other times, and possibly another order. Change 2 is missing because C has no index check.</p>
+<button class="go" id="run">Measure, about 10 seconds</button><figure><div id="mine"></div><figcaption id="ver" aria-live="polite"></figcaption></figure></section>
+
+<section><h2>What we take from it</h2><ul>
+<li><b>Look at the layout before the language.</b> Moving this solver from Rust to C saves 11 to 18%, depending on the run. Changing the layout in Rust saves 30 to 35%, with the checks still on.</li>
+<li><b>Count the bytes in the inner loop.</b> The type of an index is part of the design. Pick the smallest one that the problem allows, and check that limit once at the start.</li>
+<li><b>Give the compiler a proof, not an unsafe block.</b> If the types show that an index always fits, the check costs nothing.</li>
+<li><b>Store things in the order you read them.</b> The processor is quick when it reads forward and slow when it jumps.</li></ul></section>
+
+<section><h2>Speed is not the only cost</h2>
+<div class="scroll"><table id="all"></table></div>
+<p class="sm">Memory: Rust, Go, Mojo, Goose and Blood read the input file whole, the others in parts, and that explains most of the difference. Program size: C, C++ and Fortran borrow more from the system, and Mojo needs its own libraries beside the program. Rebuild is the time after changing one line. Blaze is a second compiler for Rust, made for fast rebuilds. We found no optimized build in the version we tried, so its running time says nothing about Rust.</p></section>
+
+<section id="failed"><h2>What failed</h2><ul>
+<li><b>Most ideas did not help.</b> The coding agent that found the new layout tried more than 50 changes and kept 12. We expected some of the others to work:
+<ul><li>Storing each value next to its column number, in one packed record of 10 bytes, made the solver 39% slower (172 to 240 ms).</li>
+<li>Doing four multiplications in one instruction made it 2% slower (178 to 182 ms). The weights lie scattered in memory, and gathering them costs more than the shorter multiplication saves.</li>
+<li>Reading the next row early helped. Reading two rows ahead did not help more.</li></ul>
+These tests ran in Blood on an older Intel server.</li>
+<li><b>Our first comparison was unfair.</b> We timed the new layout in Rust and Blood against plain C. That could not tell the layout from the language. A day later we wrote the same layout in C, and on the main table the lead was gone: 34.8 ms in C, 34.0 in Rust, 34.9 in Blood.</li>
+<li><b>We first timed the new layout on a busy machine.</b> Work left over from the builds was still running, and the times spread widely. We waited for a quiet machine and timed everything again, with 50 runs.</li>
+<li><b>An earlier Rust design may have made one case slower.</b> On the table with 60,000 rows it took 86.6 ms, where the plain version took 79.9. It was slower on both days, but the ranges overlap, so this is not certain.</li>
+<li><b>One of the five changes brings nothing we can measure.</b> With the other four in place, the shorter division took 33.5 ms instead of 33.4. It stayed only because it does no harm.</li></ul></section>
+<section><h2>How we measured, and what this does not show</h2><ul>
+<li>This is one algorithm on one desktop processor. It is not a ranking of languages. The program is full of branches and scattered memory access, so it says little about dense or parallel code.</li>
+<li>A version counts only if every number equals C's, bit for bit, on 14 test problems. The new layout passes 17. No compiler may reorder a sum or join a multiplication with an addition.</li>
+<li>AMD Ryzen 9 9900X. The nine languages: median of 21 runs in shuffled order, 24 December 2026. The new layout and the four tables: median of 50 runs, 25 December 2026. The single changes: median of 100 runs on one fixed core, 26 December 2026. Plain C took 42.7, 42.9 and 43.0 ms in the three tests. Plain Rust varied more: 50.5, 52.3 and 48.2 ms. So compare times only within one figure.</li>
+<li>Most of our C programs switch between two speeds, about 8% apart, from one start to the next. We do not know why. Do not rank C versions that lie close together.</li>
+<li>A few runs took much longer than the rest, and we do not know why. The median ignores them.</li>
+<li>AI coding agents wrote the programs. One of them found the new layout, after we asked for a faster design with the same answer.</li>
+<li>Blood 0.0.19 was released two days before the test. Odin and Goose also change often. We will repeat the test as they grow.</li></ul>
+<p class="sm">GCC 16.2.1, Clang 23.1.5, Rust 1.100.1, Go 1.27.5, Odin dev-2026-12, Mojo 1.3.0, Goose v2026.6, Blood 0.0.19, Blaze 0.20261222.2. The second and third tests used Rust 1.101.0. All programs target the x86-64-v3 instruction set.</p>
+<details id="src"><summary>Read the source code</summary><label for="lang" class="sm">Program </label><select id="lang" style="background:var(--bg);border:1px solid #4a606b;min-height:42px;max-width:100%"></select><pre id="code" tabindex="0"></pre></details>
+<details><summary>LIBLINEAR licence</summary><p class="lic">Copyright (c) 2007-2023 The LIBLINEAR Project.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1. Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+
+3. Neither name of copyright holders nor the names of its contributors
+may be used to endorse or promote products derived from this software
+without specific prior written permission.
+
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+``AS IS&#x27;&#x27; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p></details></section></main></div>
+<footer><div class="w"><a href="https://openfluids.github.io/">openfluids</a><a href="https://boringquantsystems.github.io/">BoringQuantSystems</a></div></footer>
+<script src="data.js"></script><script src="code.js"></script><script src="page.js"></script></body></html>

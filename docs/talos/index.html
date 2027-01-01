@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05070a">
+  <meta name="description" content="Project Talos: the physics of living fluids. We are developing an autonomous fluid mechanics laboratory to study blood, in the body and in the machines that support it.">
+  <title>Project Talos · The physics of living fluids</title>
+  <link rel="canonical" href="https://machine-made.github.io/talos/">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="talos.css">
+  <script defer src="body-data.js"></script>
+  <script defer src="body.js"></script>
+  <script defer src="heartbeat-data.js"></script>
+  <script defer src="heartbeat.js"></script>
+  <script defer src="motion.js"></script>
+</head>
+<body>
+<div class="talos" id="top">
+  <header class="wrap">
+    <a href="#top" class="wordmark">
+      <svg width="20" height="20" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true">
+        <path d="M0 0h8v8H0zM11 0h8v8h-8zM22 0h8v8h-8zM0 11h8v8H0zM22 11h8v8h-8zM0 22h8v8H0zM11 22h8v8h-8zM22 22h8v8h-8z"/>
+        <circle fill="#ff5238" cx="15" cy="15" r="4.6"/>
+      </svg>
+      Project Talos
+    </a>
+    <nav aria-label="Sections">
+      <a href="#questions">Questions</a>
+      <a href="#study">About</a>
+      <a class="parent" href="https://machine-made.github.io/">machine-made</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-label="The physics of living fluids">
+      <div class="field">
+        <img src="body.webp" alt="A person seen from the front, the head turned to one side. Fine silver dots mark the skin. Red arteries branch from the heart to the head, arms and trunk. Blue ones fill the lungs." width="1400" height="1400" fetchpriority="high">
+        <canvas aria-hidden="true"></canvas>
+        <div id="call" aria-hidden="true">
+          <svg></svg>
+          <div class="hot" data-at=".03,1.27,.06" data-x=".30" data-y=".19"><b><span>01</span> Heart</b>adds energy</div>
+          <div data-lung data-at="-.12,1.34,.03" data-x="-.33" data-y=".19"><b><span>05</span> Lungs</b>exchange gases</div>
+          <div data-at="-.066,1.075,-.03" data-x="-.47" data-y=".50"><b><span>04</span> Kidneys</b>remove waste</div>
+        </div>
+        <div id="signal" aria-hidden="true">
+          <p>ECG <span id="rate"></span></p><canvas data-of="ecg" data-colour="#ff5238"></canvas>
+          <p>Blood pressure</p><canvas data-of="pressure" data-colour="#ffa384"></canvas>
+          <p>Breathing</p><canvas data-of="breath" data-colour="#bfe0ec"></canvas>
+        </div>
+        <i id="mark-a" aria-hidden="true">A</i><i id="mark-b" aria-hidden="true">B</i>
+      </div>
+      <div class="intro" id="intro">
+        <h1>The physics of<br>living fluids.</h1>
+        <p>We are developing an autonomous fluid mechanics laboratory to study blood, in the body and in the machines that support it.</p>
+        <button class="enter" hidden id="start" aria-controls="story">
+          <svg viewBox="0 0 24 20" width="24" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M1 9C14 9 8 3 20 3M1 12C13 12 11 17 20 17"/>
+            <circle cx="20" cy="3" r="2" fill="currentColor"/><circle cx="20" cy="17" r="2" fill="currentColor"/>
+          </svg>
+          Follow two paths
+        </button>
+      </div>
+      <div id="story" hidden>
+        <div class="story-text">
+          <div aria-live="polite" aria-atomic="true">
+            <div class="sm" id="chapter"></div>
+            <h2 class="lead" id="scene-title" tabindex="-1"></h2>
+            <p id="narrative"></p>
+          </div>
+          <div class="stepper">
+            <button id="prev" aria-label="Previous scene">←</button>
+            <button id="next">Next <span aria-hidden="true">→</span></button>
+            <a href="#questions" id="read" hidden>The questions <span aria-hidden="true">↓</span></a>
+            <button id="close">Exit story</button>
+          </div>
+        </div>
+        <div class="scrub">
+          <div class="readouts" aria-hidden="true"><span>Distance travelled</span><b id="a"></b><b id="b"></b></div>
+          <input id="time" type="range" step="1" min="0" max="1000" value="0" aria-label="Time along the two paths">
+        </div>
+      </div>
+      <button type="button" id="motion" aria-label="Pause motion" hidden>
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path class="pause" d="M3 2h3.5v12H3.5zM9.5 2H13v12H9.5z"/>
+          <path class="play" d="M3 1.5 14 8 3 14.5Z"/>
+        </svg>
+      </button>
+    </section>
+    <div class="wrap">
+      <section id="vision" class="split">
+        <h2>What must a living fluid endure to perform a given task?</h2>
+        <div>
+          <p>When a heart, a lung or a kidney fails, a machine can take over part of its work.</p>
+          <p>The blood must then pass through pumps, tubes, valves and membranes. The passage can damage its cells and cause clots.</p>
+          <p>Project Talos studies the fluid mechanics behind these problems.</p>
+        </div>
+      </section>
+      <section id="questions">
+        <h2>Eight questions, one fluid</h2>
+        <div class="problems">
+          <article class="plate">
+            <svg viewBox="0 0 240 110" fill="none" stroke="currentColor" aria-hidden="true">
+              <circle cx="120" cy="55" r="32"/><circle cx="120" cy="55" r="42" stroke-dasharray="1 4"/><circle cx="120" cy="55" r="8"/><path d="M112 55Q86 50 111 24M120 47Q125 21 151 46M128 55Q154 60 129 86M120 63Q115 89 89 64"/><path class="signal" d="M120 55C122 30 139 24 155 24H212"/><circle class="dot" cx="211" cy="24" r="3"/>
+            </svg>
+            <h3><span>01</span> The Heart</h3>
+            <p>What does motion cost the blood?</p>
+            <div class="job"><span>Energy</span></div>
+          </article>
+          <article class="plate">
+            <svg viewBox="0 0 240 110" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M24 55H74C100 55 96 31 122 31H146C166 31 164 18 184 18H216M146 31C166 31 164 44 184 44H216M74 55C100 55 96 79 122 79H146C166 79 164 66 184 66H216M146 79C166 79 164 92 184 92H216"/><path class="signal" d="M24 55H74C100 55 96 31 122 31H146C166 31 164 44 184 44H213"/><circle class="dot" cx="214" cy="44" r="3"/>
+            </svg>
+            <h3><span>02</span> The Vessels</h3>
+            <p>How is one flow shared among many organs?</p>
+            <div class="job"><span>Distribution</span></div>
+          </article>
+          <article class="plate">
+            <svg viewBox="0 0 240 110" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M24 22H216M24 88H216M100 22Q106 42 134 45M100 88Q106 68 134 65"/><path class="signal" d="M44 55H196M189 50L196 55L189 60"/>
+            </svg>
+            <h3><span>03</span> The Gates</h3>
+            <p>What keeps a pulsing flow moving forward?</p>
+            <div class="job"><span>Direction</span></div>
+          </article>
+          <article class="plate">
+            <svg viewBox="0 0 240 110" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M26 46H68C80 46 69 24 93 24H149C171 24 160 46 176 46H214M26 65H68C80 65 69 87 93 87H149C171 87 160 65 176 65H214"/><path d="M83 35H159M81 45H161M81 55H161M81 65H161M83 75H159"/><path class="signal" d="M48 55H70C84 55 79 38 114 38"/><g class="dot"><circle cx="119" cy="37" r="2"/><circle cx="126" cy="33" r="2"/><circle cx="134" cy="24" r="2"/><circle cx="138" cy="14" r="2"/></g>
+            </svg>
+            <h3><span>04</span> The Kidneys</h3>
+            <p>How is waste separated from what must remain?</p>
+            <div class="job"><span>Removal</span></div>
+          </article>
+          <article class="plate">
+            <svg viewBox="0 0 240 110" fill="none" stroke="currentColor" aria-hidden="true">
+              <g><circle cx="77" cy="29" r="8"/><circle cx="103" cy="29" r="8"/><circle cx="129" cy="29" r="8"/><circle cx="155" cy="29" r="8"/><circle cx="90" cy="55" r="8"/><circle cx="116" cy="55" r="8"/><circle cx="142" cy="55" r="8"/><circle cx="168" cy="55" r="8"/><circle cx="77" cy="81" r="8"/><circle cx="103" cy="81" r="8"/><circle cx="129" cy="81" r="8"/><circle cx="155" cy="81" r="8"/></g><path d="M31 31Q47 31 59 20T105 16T150 17T206 26M31 76Q51 76 66 92T124 96T175 92T206 82"/><path class="signal" d="M31 48C64 48 61 37 78 41S97 44 110 41S126 44 141 41S166 43 173 50S189 61 210 61"/><circle class="dot" cx="188" cy="59" r="2.8"/>
+            </svg>
+            <h3><span>05</span> The Lungs</h3>
+            <p>What limits the exchange between blood and air?</p>
+            <div class="job"><span>Exchange</span></div>
+          </article>
+          <article class="plate">
+            <svg viewBox="0 0 240 110" fill="none" stroke="currentColor" aria-hidden="true">
+              <circle cx="120" cy="61" r="13"/><circle cx="120" cy="61" r="25" stroke-dasharray="1 4"/><circle cx="120" cy="61" r="36"/><path class="signal" d="M26 42C66 42 76 14 120 14S174 42 211 42"/><circle class="dot" cx="212" cy="42" r="3"/>
+            </svg>
+            <h3><span>06</span> The Shield</h3>
+            <p>How can the blood be protected without being disturbed?</p>
+            <div class="job"><span>Separation</span></div>
+          </article>
+          <article class="plate">
+            <svg viewBox="0 0 240 110" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M20 12H220M20 98H220"/><g transform="translate(48 38) rotate(-18)"><path d="M-7 -5.5C-4 -5.5 -3 -3 0 -3S4 -5.5 7 -5.5A5.5 5.5 0 0 1 7 5.5C4 5.5 3 3 0 3S-4 5.5 -7 5.5A5.5 5.5 0 0 1 -7 -5.5Z"/></g><g transform="translate(84 30) rotate(12)"><path d="M-7 -5.5C-4 -5.5 -3 -3 0 -3S4 -5.5 7 -5.5A5.5 5.5 0 0 1 7 5.5C4 5.5 3 3 0 3S-4 5.5 -7 5.5A5.5 5.5 0 0 1 -7 -5.5Z"/></g><g transform="translate(66 62) rotate(24)"><path d="M-7 -5.5C-4 -5.5 -3 -3 0 -3S4 -5.5 7 -5.5A5.5 5.5 0 0 1 7 5.5C4 5.5 3 3 0 3S-4 5.5 -7 5.5A5.5 5.5 0 0 1 -7 -5.5Z"/></g><g transform="translate(104 56) rotate(-8)"><path d="M-7 -5.5C-4 -5.5 -3 -3 0 -3S4 -5.5 7 -5.5A5.5 5.5 0 0 1 7 5.5C4 5.5 3 3 0 3S-4 5.5 -7 5.5A5.5 5.5 0 0 1 -7 -5.5Z"/></g><g transform="translate(52 82) rotate(6)"><path d="M-7 -5.5C-4 -5.5 -3 -3 0 -3S4 -5.5 7 -5.5A5.5 5.5 0 0 1 7 5.5C4 5.5 3 3 0 3S-4 5.5 -7 5.5A5.5 5.5 0 0 1 -7 -5.5Z"/></g><g transform="translate(178 36) rotate(-14)"><path d="M-7 -5.5C-4 -5.5 -3 -3 0 -3S4 -5.5 7 -5.5A5.5 5.5 0 0 1 7 5.5C4 5.5 3 3 0 3S-4 5.5 -7 5.5A5.5 5.5 0 0 1 -7 -5.5Z"/></g><g transform="translate(206 60) rotate(20)"><path d="M-7 -5.5C-4 -5.5 -3 -3 0 -3S4 -5.5 7 -5.5A5.5 5.5 0 0 1 7 5.5C4 5.5 3 3 0 3S-4 5.5 -7 5.5A5.5 5.5 0 0 1 -7 -5.5Z"/></g><g transform="translate(172 74) rotate(-6)"><path d="M-7 -5.5C-4 -5.5 -3 -3 0 -3S4 -5.5 7 -5.5A5.5 5.5 0 0 1 7 5.5C4 5.5 3 3 0 3S-4 5.5 -7 5.5A5.5 5.5 0 0 1 -7 -5.5Z"/></g><g transform="translate(138 46) rotate(-24)" class="signal"><path d="M-7 -5.5C-4 -5.5 -3 -3 0 -3S4 -5.5 7 -5.5A5.5 5.5 0 0 1 7 5.5C4 5.5 3 3 0 3S-4 5.5 -7 5.5A5.5 5.5 0 0 1 -7 -5.5Z"/></g><path class="signal" d="M92 82C112 82 120 70 128 58"/>
+            </svg>
+            <h3><span>07</span> The Blood</h3>
+            <p>What happens to blood when it slows?</p>
+            <div class="job"><span>Suspension</span></div>
+          </article>
+          <article class="plate">
+            <svg viewBox="0 0 240 110" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M70 18H170Q206 18 206 55T170 92H70Q34 92 34 55T70 18M76 18V92M120 18V92M164 18V92"/><g style="fill:var(--bg)"><circle cx="34" cy="55" r="10"/><circle cx="76" cy="55" r="7"/><circle cx="120" cy="55" r="7"/><circle cx="164" cy="55" r="7"/><circle cx="206" cy="55" r="7"/></g><path class="signal" d="M34 45Q36 18 70 18H120V48"/><circle class="dot" cx="120" cy="48" r="3"/>
+            </svg>
+            <h3><span>08</span> The Circulation</h3>
+            <p>How does a change in one part affect the whole?</p>
+            <div class="job"><span>Interaction</span></div>
+          </article>
+        </div>
+      </section>
+      <section class="split" id="study">
+        <h2>We begin with blood.</h2>
+        <div>
+          <p>Project Talos is at an early stage. Results will follow when they are ready.</p>
+          <details>
+            <summary>About the figure</summary>
+            <p>The body is an illustration. The heartbeat is real: 30 beats of a healthy man of 26, lying at rest, with his ECG, blood pressure and breathing. We estimated the blood flow from his pressure, and drew his breathing larger than it was.</p>
+            <p class="sm">Recording: f2y06, <a href="https://doi.org/10.13026/C2RG61">Fantasia Database</a>, PhysioNet, <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>. We cut out 30&nbsp;seconds, smoothed them and closed the loop.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <p>A research spin-off of machine-made.</p>
+    <a href="https://machine-made.github.io/">machine-made</a>
+    <a href="https://openfluids.github.io/">openfluids</a>
+  </footer>
+</div>
+</body>
+</html>

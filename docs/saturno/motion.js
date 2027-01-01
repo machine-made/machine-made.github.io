@@ -14,7 +14,6 @@
     mark = $('mark'),
     answer = $('answer'),
     distance = $('distance');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const { sin, cos, PI, min, max, round, exp, log, abs } = Math;
   const R = wake.orbit,
     OUTER = 136770, // the outer edge of the A ring, km
@@ -237,7 +236,7 @@
     reveal = 0,
     uncovered = false,
     place = 0.66, // where the moon is, as a part of the width of the picture
-    moving = !calm.matches,
+    moving = true, // until someone presses pause
     visible = true,
     frame = 0,
     last = 0;
@@ -430,7 +429,6 @@
     }
   }
   function travel() {
-    if (calm.matches) zoom = target;
     arrive();
     render();
     run();
@@ -442,7 +440,6 @@
     run();
   }
   motion.onclick = () => play(!moving);
-  calm.addEventListener('change', (e) => e.matches && play(false));
   canvas.addEventListener('webglcontextlost', () => {
     if (!story.hidden) exit();
     hero.classList.remove('live');

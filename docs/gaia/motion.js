@@ -11,13 +11,12 @@
     legend = $('legend');
   if (!ctx) return;
   const { sin, cos, PI, max, min, round } = Math;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (x) => max(0, min(1, x));
   function ease(x) {
     const u = clamp(x);
     return u * u * (3 - 2 * u);
   }
-  let moving = !reduced.matches,
+  let moving = true, // until someone presses pause
     resumeGlobe = moving,
     visible = true,
     frame = 0,
@@ -339,7 +338,7 @@
   $('next').onclick = () => {
     if (scene < 4) return goTo(scene + 1);
     setPosition(0);
-    play(!reduced.matches);
+    play(true);
     $('scene-title').focus({ preventScroll: true });
   };
   slider.oninput = () => {
@@ -354,7 +353,7 @@
     story.hidden = legend.hidden = false;
     setPosition(0);
     resize();
-    play(resumeGlobe && !reduced.matches);
+    play(resumeGlobe);
     $('scene-title').focus({ preventScroll: true });
     if (hero.getBoundingClientRect().top < 0) hero.scrollIntoView();
   };
@@ -368,12 +367,6 @@
   $('close').onclick = exit;
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !story.hidden) exit();
-  });
-  reduced.addEventListener('change', (e) => {
-    if (e.matches) {
-      resumeGlobe = false;
-      play(false);
-    }
   });
   function init() {
     resize();

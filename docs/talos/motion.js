@@ -13,7 +13,6 @@
   const motion = byId('motion'),
     slider = byId('time'),
     call = byId('call');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const tau = 2 * Math.PI,
     CUTS = 3;
   // The pressure was recorded on a finger. The wave travels at 10 m/s, so it left the heart 0.11 s earlier.
@@ -285,7 +284,7 @@
     scene = -1,
     time = START,
     trace = false,
-    playing = !calm.matches;
+    playing = true; // until someone presses pause
   let visible = false,
     frame = 0,
     lastTick;
@@ -522,12 +521,6 @@
     sync();
   }).observe(hero);
   document.addEventListener('visibilitychange', sync);
-  calm.addEventListener('change', () => {
-    if (calm.matches) {
-      playing = false;
-      sync();
-    }
-  });
   hero.classList.add('live');
   byId('start').hidden = motion.hidden = false;
   resize();
